@@ -1366,7 +1366,8 @@
                             reader.onload = async function(evt) {
                                 const pdfBase64 = evt.target.result;
                                 try {
-                                    await set(ref(pdfDb, `classes/uClass.toUpperCase()/mutatieles1pdf`),pdfBase64);setPdfUploadStatus(`✅"{file.name}" is geüpload en zichtbaar voor klas ${uClass}.`, 'success');
+                                    await set(ref(pdfDb, `classes/${uClass.toUpperCase()}/mutatieles1_pdf`), pdfBase64);
+                                    setPdfUploadStatus(`✅ "${file.name}" is geüpload en zichtbaar voor klas ${uClass}.`, 'success');
                                 } catch (err) {
                                     console.error("PDF opslaan mislukt:", err);
                                     setPdfUploadStatus(`Fout bij opslaan van PDF: ${err.message}`, 'error');
@@ -1961,7 +1962,8 @@
                     }
 
                     html += `<div class="text-sm py-1.5 border-b border-gray-100 last:border-b-0">
-                        <div class="font-semibold text-blue-900 text-xs mb-0.5">Vraag ${qIndex}: escapeHtml(q.vraag)</div><divclass="text-gray-800pl-2border-l-2border-yellow-400">{answerHtml}</div>
+                        <div class="font-semibold text-blue-900 text-xs mb-0.5">Vraag ${qIndex}: ${escapeHtml(q.vraag)}</div>
+                        <div class="text-gray-800 pl-2 border-l-2 border-yellow-400">${answerHtml}</div>
                     </div>`;
                 });
 
@@ -2207,7 +2209,8 @@
                     const draftVal = draftReplyTexts[student] || '';
 
                     html += `<div class="feed-reply">
-                        <input type="text" placeholder="Reageer op escapeHtml(student)..."data-reply-inputdata-student-key="{escapeHtml(student)}" value="escapeHtml(draftVal)"/><buttontype="button"data-reply-btndata-student-key="{escapeHtml(student)}">Reageer</button>
+                        <input type="text" placeholder="Reageer op ${escapeHtml(student)}..." data-reply-input data-student-key="${escapeHtml(student)}" value="${escapeHtml(draftVal)}" />
+                        <button type="button" data-reply-btn data-student-key="${escapeHtml(student)}">Reageer</button>
                     </div></div>`;
 
                     card.innerHTML = html;
@@ -2503,7 +2506,7 @@
 
             audioPlayer.addEventListener('loadedmetadata', () => {
                 if (currentAudioData && Number.isFinite(audioPlayer.duration)) {
-                    showStatus(`✅ 'currentAudioData.fileName||'audiobestand''gereed({formatDuration(audioPlayer.duration)}) — druk op "Speel af op alle apparaten" of Play.`, '#155724');
+                    showStatus(`✅ '${currentAudioData.fileName || 'audiobestand'}' gereed (${formatDuration(audioPlayer.duration)}) — druk op "Speel af op alle apparaten" of Play.`, '#155724');
                 }
                 if (pendingRemoteState) {
                     const targetTime = computeTargetTime(pendingRemoteState);
@@ -2750,7 +2753,7 @@
                     let newStoragePath = null;
 
                     try {
-                        const path = `classes/uClass/audio/{Date.now()}_${file.name}`;
+                        const path = `classes/${uClass}/audio/${Date.now()}_${file.name}`;
                         url = await tryStorageUpload(path, file, mimeType);
                         newStoragePath = path;
                     } catch (storageErr) {
@@ -2805,4 +2808,3 @@
     </script>
 </body>
 </html>
-
