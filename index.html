@@ -1,632 +1,2808 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>📚 Klasfeedback · BTV 3F</title>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q1 Mutatieles 1 - Volledig Portaal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --police-blue: #003082;
+            --police-gold: #ffcc00;
+            --bg-gray: #f4f4f8;
+            --text-dark: #1a1a1a;
+            --white: #ffffff;
+            --border-light: #cbd5e1;
+            --danger: #dc3545;
+            --success: #28a745;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-            background: #f5f7fc;
-            padding: 20px;
-            color: #1e293b;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
         }
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 32px;
-            padding: 24px 28px;
-            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+            max-width: 1100px;
+            margin: 20px auto;
+            background: var(--white);
+            padding: 30px;
+            border-top: 10px solid var(--police-blue);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
         }
-        h1 {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 600;
-            font-size: 1.8rem;
-            margin-bottom: 12px;
+        h1, h2, h3, h4 {
+            color: var(--police-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
         }
-        .flex-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px 24px;
-            align-items: center;
-            background: #f8faff;
-            padding: 16px 20px;
-            border-radius: 60px;
-            margin: 12px 0 20px 0;
+        .hidden { display: none !important; }
+        .login-box {
+            max-width: 440px;
+            margin: 40px auto;
+            padding: 30px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
         }
-        .flex-row label {
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        select, input[type="text"] {
-            padding: 10px 16px;
-            border-radius: 40px;
-            border: 1px solid #d0d9e8;
-            background: white;
-            font-size: 1rem;
-            min-width: 160px;
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--police-blue);
+            box-shadow: 0 0 0 3px rgba(0, 48, 130, 0.15);
         }
-        select { min-width: 180px; }
         .btn {
-            background: #1e3a8a;
-            border: none;
+            background-color: var(--police-blue);
             color: white;
-            font-weight: 600;
-            padding: 10px 22px;
-            border-radius: 40px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 0.95rem;
-            transition: 0.2s;
-            border: 1px solid transparent;
+            text-transform: uppercase;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.2s;
+            margin-bottom: 10px;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
-        .btn:hover { background: #1e4f9e; transform: scale(0.97); }
-        .btn-outline {
-            background: white;
-            color: #1e3a8a;
-            border-color: #bcc9e6;
+        .btn:hover { background-color: #002360; transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn:disabled { background-color: #cccccc; cursor: not-allowed; transform: none; }
+        .btn-reset {
+            background-color: var(--danger);
+            font-size: 12px;
+            padding: 8px 12px;
         }
-        .btn-outline:hover { background: #eef3ff; }
-        .btn-danger {
-            background: #b91c1c;
-            color: white;
+        .btn-reset:hover { background-color: #bd2130; }
+        .btn-shuffle {
+            background-color: #6c757d;
+            width: auto;
+            padding: 10px 20px;
+            font-size: 14px;
+            display: inline-flex;
         }
-        .btn-danger:hover { background: #a01515; }
-        .btn-warning {
-            background: #dc2626;
-            color: white;
-            font-weight: 700;
-            padding: 12px 28px;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        .btn-shuffle:hover { background-color: #5a6268; }
+        .btn-secondary { background-color: #6c757d; width: auto; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        .btn-browse {
+            background-color: #007bff;
+            width: auto;
+            padding: 10px 25px;
         }
-        .btn-warning:hover { background: #b91c1c; transform: scale(0.96); }
-        .btn-success {
-            background: #16a34a;
-            color: white;
+        .btn-browse:hover { background-color: #0056b3; }
+        .info-block {
+            border-left: 5px solid var(--police-gold);
+            padding: 15px 20px;
+            margin: 20px 0;
+            background: #fffcf0;
+            border-radius: 0 8px 8px 0;
         }
-        .btn-success:hover { background: #15803d; }
         .grid-2 {
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 28px;
-            margin: 20px 0 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 20px 0;
         }
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
             .grid-2 { grid-template-columns: 1fr; }
+            .container { padding: 15px; margin: 10px; }
         }
-        .pdf-pane {
-            background: #fafcff;
-            border-radius: 24px;
-            padding: 16px;
-            border: 1px solid #e2eaf5;
-            min-height: 420px;
-        }
-        .pdf-pane h3 {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            font-weight: 500;
-        }
-        .pdf-viewer {
-            background: #eef2f8;
-            border-radius: 18px;
-            padding: 8px;
-            height: 90vh;
-            max-height: 850px;
-            overflow: hidden;
-            border: 1px solid #d4dfec;
-        }
-        .pdf-viewer object {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-        .footer-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 16px;
-            gap: 12px;
-        }
-        .file-upload-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .file-upload-wrapper input[type="file"] {
-            max-width: 200px;
-        }
-        .doc-meta { font-size: 0.9rem; color: #475569; }
-
-        .right-pane {
+        .drag-container {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 12px;
+            margin: 20px 0;
         }
-        .kwaliteitscheck {
-            background: #ffffff;
-            border: 1px solid #dce3ef;
-            border-radius: 24px;
-            padding: 16px 20px;
-            max-height: 500px;
-            overflow-y: auto;
-        }
-        .kwaliteitscheck h3 {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-weight: 600;
-            color: #0f172a;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 8px;
-        }
-        .kwaliteitscheck .item {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-        .kwaliteitscheck .item .num {
-            font-weight: 600;
-            min-width: 30px;
-            color: #1e3a8a;
-        }
-        .kwaliteitscheck .item .desc {
-            flex: 1;
-        }
-        .kwaliteitscheck .item textarea {
-            width: 100%;
-            border: 1px solid #d0d9e8;
-            border-radius: 12px;
-            padding: 8px 10px;
-            font-size: 0.9rem;
-            font-family: inherit;
-            resize: vertical;
-            min-height: 40px;
-            background: #f8fafc;
-            transition: 0.2s;
-        }
-        .kwaliteitscheck .item textarea:focus {
-            outline: 2px solid #1e3a8a;
+        .draggable {
             background: white;
-        }
-        .kwaliteitscheck .send-area {
-            margin-top: 12px;
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            justify-content: flex-end;
-        }
-        .livefeed {
-            background: #f2f6fe;
-            border-radius: 24px;
+            border: 2px solid var(--police-blue);
             padding: 16px;
-            max-height: 400px;
-            overflow-y: auto;
-            border: 1px solid #d9e2f0;
+            border-radius: 8px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.2s, box-shadow 0.2s;
         }
-        .livefeed h3 {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-weight: 600;
-            color: #0f172a;
-        }
-        .livefeed .entry {
-            background: white;
-            padding: 12px 16px;
-            border-radius: 16px;
-            margin-bottom: 10px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-            border-left: 4px solid #1e3a8a;
-        }
-        .livefeed .entry strong {
-            color: #1e3a8a;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .livefeed .entry .feedback-text {
-            white-space: pre-wrap;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            max-height: 120px;
-            overflow-y: auto;
+        .draggable:active { cursor: grabbing; }
+        .draggable.dragging {
+            opacity: 0.95;
+            cursor: grabbing;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transform: scale(1.02);
             background: #f8fafc;
-            padding: 8px 12px;
-            border-radius: 10px;
-            margin-top: 4px;
         }
-        .status-msg {
-            background: #d1fae5;
-            padding: 6px 16px;
-            border-radius: 40px;
-            color: #065f46;
+        .drag-placeholder {
+            border: 2px dashed var(--police-blue);
+            border-radius: 8px;
+            background: #eef4ff;
+            box-sizing: border-box;
+            transition: height 0.05s ease;
         }
-        .reset-warning {
-            background: #fef2f2;
-            border: 2px solid #fca5a5;
-            border-radius: 12px;
-            padding: 8px 16px;
-            color: #991b1b;
-            font-size: 0.9rem;
+        #case-title {
+            font-size: 1.15em;
+            color: var(--police-blue);
+            font-weight: bold;
+            background: #fffcf0;
+            border-left: 5px solid var(--police-gold);
+            padding: 12px 18px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .quiz-item {
+            background: #fdfdfd;
+            padding: 20px;
+            border: 1px solid #edf2f7;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        /* Kennischeck (Scherm 4) */
+        #quiz-container input[type="radio"] {
+            width: auto;
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0;
+            accent-color: var(--police-blue);
+        }
+        #quiz-container textarea {
+            min-height: 90px;
+            margin-bottom: 0;
+            resize: vertical;
+        }
+        .audio-player-container {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid var(--border-light);
+        }
+        audio { width: 100%; }
+        .live-feed {
+            margin-top: 20px;
+            border-top: 3px solid var(--police-gold);
+            padding-top: 20px;
+        }
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .feed-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            border-left: 5px solid var(--police-blue);
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .feed-name {
+            font-weight: 700;
+            color: var(--police-blue);
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        .feed-reactions {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .feed-reaction {
+            font-size: 0.9em;
+            padding: 6px 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            border: 1px solid #f1f5f9;
+        }
+        .feed-reaction strong { color: var(--police-blue); }
+        .feed-reply {
+            display: flex;
             gap: 8px;
+            margin-top: 10px;
         }
-        .reset-icon { font-size: 1.4rem; }
-        .small-badge {
-            font-size: 0.75rem;
-            background: #dbe7fa;
-            padding: 4px 12px;
-            border-radius: 30px;
+        .feed-reply input {
+            flex: 1;
+            padding: 8px 12px;
+            margin: 0;
+            font-size: 0.9em;
         }
+        .feed-reply button {
+            background: var(--police-blue);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            font-weight: 700;
+            width: auto;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .feed-reply button:hover { background: #002360; }
+        .feed-reply button:disabled { background: #cccccc; cursor: not-allowed; }
+        .kb-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .kb-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .kb-list li strong { color: var(--police-blue); }
+        /* PDF Browse & Weergave Engine (Scherm 5) */
+        #pdfViewerContainer {
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #eaeded;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        #pdfViewer {
+            width: 100%;
+            height: 650px;
+            border: none;
+            display: none;
+            background: #ffffff;
+        }
+        .feedback-area {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .feedback-area textarea {
+            flex: 1;
+            height: 80px;
+            resize: vertical;
+            margin: 0;
+        }
+        .feedback-feed {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            background: #fafafa;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .feedback-msg {
+            padding: 8px 0;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 0.95em;
+        }
+        .feedback-msg:last-child { border-bottom: none; }
+        .feedback-msg strong { color: var(--police-blue); }
+        /* Digibord Pro (Scherm 2 & Scherm 5) */
+        #board-container, #board-container-5 {
+            position: relative;
+            width: 100%;
+            height: 65vh;
+            background: #ffffff;
+            margin: 15px auto 12px auto;
+            border: 2px solid var(--police-blue);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            touch-action: none;
+            overflow: hidden;
+        }
+        #whiteboard, #whiteboard-5 {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+            border-radius: 10px;
+            touch-action: none;
+        }
+        #board-container #status, #board-container-5 #status-5 {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #eee;
+            border: 1px solid #ccc;
+            z-index: 10;
+        }
+        #board-container #status.online, #board-container-5 #status-5.online {
+            background: #ebffed;
+            color: #2e7d32;
+            border-color: #2e7d32;
+        }
+        #trash-zone, #trash-zone-5 {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 55px;
+            height: 55px;
+            background: #fee2e2;
+            border: 2px dashed #f87171;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            opacity: 0.6;
+            transition: 0.2s;
+            z-index: 10;
+            user-select: none;
+        }
+        #trash-zone.active, #trash-zone-5.active {
+            transform: scale(1.2);
+            background: #ef4444;
+            opacity: 1;
+            border-style: solid;
+        }
+        .board-toolbar {
+            width: 100%;
+            background: #ffffff;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .board-toolbar input {
+            padding: 12px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+        .board-toolbar .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            width: auto;
+            margin-bottom: 0;
+        }
+        #addBtn, #addBtn-5 { background: #003082; }
+        #addBtn:hover, #addBtn-5:hover { background: #002360; }
+        #clearBtn, #clearBtn-5 { background: #d32f2f; }
+        #clearBtn:hover, #clearBtn-5:hover { background: #b71c1c; }
+        /* Navigation Steps Bar */
+        .step-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .step-btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .step-btn:hover { background: #e2e8f0; color: #1e293b; }
+        .step-btn.active { background: var(--police-blue); color: white; border-color: var(--police-blue); }
     </style>
 </head>
 <body>
-<div class="container" id="app">
-    <h1>📚 Klasfeedback · BTV 3F</h1>
-
-    <div class="flex-row">
-        <label>👤 Voornaam <input type="text" id="studentName" placeholder="bv. jouw voornaam" style="min-width:120px;"></label>
-        <label>📌 Klas 
-            <select id="classSelect">
-                <option value="ALPHA">ALPHA</option>
-                <option value="BRAVO">BRAVO</option>
-                <option value="CHARLIE">CHARLIE</option>
-                <option value="DELTA">DELTA</option>
-                <option value="ECHO">ECHO</option>
-                <option value="FOXTROT">FOXTROT</option>
-                <option value="HOTEL">HOTEL</option>
-                <option value="JULIETT">JULIETT</option>
-                <option value="KILO">KILO</option>
-                <option value="LIMA">LIMA</option>
-                <option value="MIKE">MIKE</option>
-            </select>
-        </label>
-        <button class="btn" id="loginBtn">🔓 Inloggen</button>
-        <span id="loginStatus" class="status-msg">Niet ingelogd</span>
-    </div>
-
-    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px; gap: 12px; align-items: center;">
-        <div class="reset-warning">
-            <span class="reset-icon">⚠️</span> Verwijdert ALLE data uit de geselecteerde klas
+    <!-- Top Header Banner -->
+    <header class="bg-[#003082] text-white py-4 px-6 shadow-md flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-shield-halved text-yellow-400 text-2xl"></i>
+            <span class="font-bold text-xl tracking-wide uppercase">Politie Academie - Mutatieles 1</span>
         </div>
-        <button class="btn btn-warning" id="hardResetBtn">🧹 HARDE RESET</button>
-    </div>
+        <div id="user-info-banner" class="hidden text-sm flex items-center gap-4 bg-blue-900 px-4 py-1.5 rounded-full border border-blue-700">
+            <span><i class="fa-solid fa-user text-yellow-400 mr-1"></i> <strong id="banner-user-name">-</strong></span>
+            <span class="text-blue-300">|</span>
+            <span><i class="fa-solid fa-users text-yellow-400 mr-1"></i> Klas: <strong id="banner-user-class">-</strong></span>
+        </div>
+    </header>
 
-    <div class="grid-2">
-        <div class="pdf-pane">
-            <h3>📄 Document (docent) 
-                <span class="small-badge" id="currentClassBadge">ALPHA</span>
-            </h3>
-            <div class="pdf-viewer" id="pdfViewerContainer">
-                <div style="display:flex; align-items:center; justify-content:center; height:100%; color:#8a9bb5;">
-                    📎 Log in en upload een PDF via de knop hieronder
-                </div>
-            </div>
-            <div class="footer-actions">
-                <div class="file-upload-wrapper">
-                    <span class="doc-meta">📤 Docent PDF</span>
-                    <input type="file" id="pdfUpload" accept=".pdf">
-                    <button class="btn btn-outline" id="uploadPdfBtn">⬆ Upload</button>
-                </div>
-                <div style="font-size:0.9rem; color:#3b5a8c;">
-                    ⚡ Alleen PDF-bestanden
-                </div>
-            </div>
+    <div class="container">
+        <!-- Navigation bar (Visible when logged in) -->
+        <div id="nav-bar" class="step-nav hidden">
+            <button class="step-btn" onclick="showScreen(2)" id="nav-btn-2"><i class="fa-solid fa-chalkboard mr-1"></i> Digibord & Doelen</button>
+            <button class="step-btn" onclick="showScreen(25)" id="nav-btn-25"><i class="fa-solid fa-book-open mr-1"></i> Kennisblok</button>
+            <button class="step-btn" onclick="showScreen(3)" id="nav-btn-3"><i class="fa-solid fa-arrows-up-down-left-right mr-1"></i> Sleepopdracht</button>
+            <button class="step-btn" onclick="showScreen(4)" id="nav-btn-4"><i class="fa-solid fa-list-check mr-1"></i> Kennischeck</button>
+            <button class="step-btn" onclick="showScreen(5)" id="nav-btn-5"><i class="fa-solid fa-file-pdf mr-1"></i> PDF & Feedback</button>
+            <button class="step-btn" onclick="showScreen(6)" id="nav-btn-6"><i class="fa-solid fa-pen-to-square mr-1"></i> Eindopdracht</button>
         </div>
 
-        <div class="right-pane">
-            <div class="kwaliteitscheck" id="kwaliteitscheckForm">
-                <h3>📋 Kwaliteitscheck BTV 3F <span class="small-badge">invullen en verzenden</span></h3>
-                <div id="checklistContainer"></div>
-                <div class="send-area">
-                    <span id="feedbackStatus" style="color:#2563eb;"></span>
-                    <button class="btn btn-success" id="sendFeedbackBtn">📨 Verzenden</button>
+        <!-- SCREEN 1: INLOGGEN -->
+        <div id="screen-1">
+            <div class="login-box">
+                <div class="text-center mb-6">
+                    <i class="fa-solid fa-user-shield text-5xl text-[#003082] mb-3"></i>
+                    <h2 class="text-2xl font-bold">Inloggen Mutatieles</h2>
+                    <p class="text-gray-600 text-sm mt-1">Selecteer je naam en NATO-klas om te starten</p>
+                </div>
+
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Voornaam / Roepnaam</label>
+                <input type="text" id="user-name" placeholder="Voer je voornaam in..." />
+
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Selecteer NATO-klas</label>
+                <select id="user-class">
+                    <option value="">Selecteer klas...</option>
+                    <option value="Alpha">Alpha</option>
+                    <option value="Bravo">Bravo</option>
+                    <option value="Charlie">Charlie</option>
+                    <option value="Delta">Delta</option>
+                    <option value="Echo">Echo</option>
+                    <option value="Foxtrot">Foxtrot</option>
+                    <option value="Golf">Golf</option>
+                    <option value="Hotel">Hotel</option>
+                    <option value="Juliett">Juliett</option>
+                    <option value="Kilo">Kilo</option>
+                    <option value="Lima">Lima</option>
+                    <option value="Mike">Mike</option>
+                </select>
+
+                <button class="btn mt-2" onclick="startSession()">
+                    <i class="fa-solid fa-right-to-bracket"></i> Start Les
+                </button>
+
+                <hr class="my-6 border-gray-200" />
+
+                <button class="btn btn-reset" onclick="confirmResetClassData()">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Reset klas-data (Docent)
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: DIGIBORD + LESDOELEN -->
+        <div id="screen-2" class="hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-2xl font-bold">Digibord (Klas: <span id="current-class-label-2" class="text-yellow-600"></span>)</h1>
+            </div>
+
+            <div id="board-container">
+                <canvas id="whiteboard" width="1200" height="800"></canvas>
+                <div id="status">Status: Laden...</div>
+                <div id="trash-zone">🗑️</div>
+            </div>
+
+            <div class="board-toolbar">
+                <input type="text" id="wordInput" placeholder="Woord invoeren..." />
+                <button type="button" id="addBtn" class="btn">Toevoegen</button>
+                <button type="button" id="clearBtn" class="btn">Wis Bord</button>
+            </div>
+
+            <h1 class="text-2xl font-bold mt-8 border-t pt-6">Lesdoelen &amp; Werkwijze</h1>
+            <div class="grid-2">
+                <div class="info-block">
+                    <h3 class="font-bold text-lg mb-2"><i class="fa-solid fa-star text-yellow-500 mr-2"></i>ASTMA &amp; Gouden W's</h3>
+                    <p class="mb-2">Opbouw van jouw mutatietekst:</p>
+                    <ul class="list-disc pl-5 space-y-1 mb-3">
+                        <li><strong>Aanleiding</strong> (Waarom ben je ter plaatse?)</li>
+                        <li><strong>Situatie</strong> (Wat/wie tref je aan?)</li>
+                        <li><strong>Toedracht</strong> (Wat is er precies gebeurd?)</li>
+                        <li><strong>Maatregelen</strong> (Wat heb je gedaan?)</li>
+                        <li><strong>Afhandeling</strong> (Hoe sluit je het af?)</li>
+                    </ul>
+                    <p class="text-sm bg-yellow-100 p-2 rounded">Beantwoord de Gouden W's: <strong>Wie, wat, waar, wanneer, waarom, welke wijze</strong> en <strong>waarmee</strong>.</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-lg mb-2"><i class="fa-solid fa-pen-nib text-blue-800 mr-2"></i>Schrijfstijl</h3>
+                    <p class="mb-2">Je schrijft zakelijk, objectief en helder:</p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li><strong>Telegramstijl</strong> (Kort, bondig, kernachtig).</li>
+                        <li><strong>Onvoltooid Verleden Tijd (OVT)</strong> (Toegankelijk en chronologisch).</li>
+                        <li>Je mag goedgekeurde <strong>afkortingen</strong> gebruiken (bv. RAPP, OC, t.b.v., t.z.v.).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button class="btn btn-secondary w-auto px-8" onclick="showScreen(25)">
+                    Naar Kennisblok <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 25: KENNISBLOK -->
+        <div id="screen-25" class="hidden">
+            <h1 class="text-2xl font-bold mb-3">Kennisblok: Mutatie opstellen</h1>
+            <p class="text-gray-700 mb-4 leading-relaxed">
+                Een mutatie wordt in het politiesysteem opgenomen. Het bevat waardevolle informatie die bruikbaar is voor opsporing, statistieken en bijzondere opdrachten.
+                Een mutatie dient <strong>niet</strong> rechtstreeks als wettig bewijsmiddel voor strafvervolging, maar vormt de basis voor verslaglegging.
+                Kort en bondig schrijven is de norm: afkortingen en functionele onvolledige zinnen in telegramstijl zijn toegestaan.
+            </p>
+
+            <div class="info-block space-y-4">
+                <p class="font-semibold text-blue-900">Jij bent de rapporteur (RAPP) die deze mutatie opstelt according to ASTMA:</p>
+
+                <div class="bg-white p-4 rounded border border-yellow-200">
+                    <h3 class="font-bold text-blue-900 border-b pb-1 mb-2">1. Aanleiding</h3>
+                    <ul class="kb-list text-sm">
+                        <li><strong>Jouw naam:</strong> Voorletter. Achternaam (bv. RAPP J. Voordewind)</li>
+                        <li><strong>Jouw bevoegdheid:</strong> Agent bij basiseenheid ... (bv. Leusden / Amersfoort)</li>
+                        <li><strong>Jouw taak:</strong> Wat doe je en waar? (bv. <em>Bezig met surveillance op de Leusderweg ter hoogte van de rotonde Baliplein te Amersfoort</em>).</li>
+                        <li><strong>De opdracht / waarneming:</strong> Melding van de centralist van het Operationeel Centrum (OC) of eigen waarneming.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-4 rounded border border-yellow-200">
+                    <h3 class="font-bold text-blue-900 border-b pb-1 mb-2">2. Situatie</h3>
+                    <ul class="kb-list text-sm">
+                        <li>Beschrijf kort en zakelijk hoe de situatie ter plaatse wordt aangetroffen:</li>
+                        <li>* Exact adres / ter hoogte van / omschrijving van het pand of het wegvak.</li>
+                        <li>* Hoedanigheid van het verkeer en het weer (zicht, neerslag, wegdek).</li>
+                        <li>* Aanwezige personen: aantal, exacte positie, gedrag, signalement.</li>
+                        <li>* Voertuigen: Merk, type, kleur, kenteken.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-4 rounded border border-yellow-200">
+                    <h3 class="font-bold text-blue-900 border-b pb-1 mb-2">3. Toedracht (OVT &amp; Filmisch)</h3>
+                    <ul class="kb-list text-sm">
+                        <li>Noteer op accurate en <strong>filmische wijze</strong> in de Onvoltooid Verleden Tijd (OVT) wat er exact gebeurd is. Met 'filmisch' bedoelen we dat de lezer als het ware een filmtapestry voor ogen krijgt van wat jij als agent hebt waargenomen.</li>
+                        <li>Beantwoord de vragen: <strong>Wie zag je? Wat zag je? Waar zag je dat? Wanneer zag je dat? Waarom? Waarmee? Op welke wijze?</strong></li>
+                        <li>Beschrijf zintuiglijke waarnemingen: wat je zag, hoorde, rook of voelde.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-4 rounded border border-yellow-200">
+                    <h3 class="font-bold text-blue-900 border-b pb-1 mb-2">4. Maatregelen</h3>
+                    <ul class="kb-list text-sm">
+                        <li>Noteer in OVT welke acties, maatregelen of handhaversafspraken je direct hebt ondernomen (bv. aanhouden, ambtshalve fouilleren, afzetten, EHBO, ademanalyse).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-4 rounded border border-yellow-200">
+                    <h3 class="font-bold text-blue-900 border-b pb-1 mb-2">5. Afhandeling</h3>
+                    <ul class="kb-list text-sm">
+                        <li>Noteer hoe de casus wordt afgesloten of overgedragen (bv. overgebracht naar bureau, mutatie overgedragen aan wijkagent t.b.v. zorgopvolging, voertuig geborgen).</li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="livefeed" id="liveFeedContainer">
-                <h3>📢 Klassenlivefeed <span class="small-badge" id="feedCount">0</span></h3>
-                <div id="feedEntries">
-                    <div style="color:#7a8aa0; text-align:center; padding:20px;">Nog geen feedback</div>
+            <div class="mt-6 flex justify-end">
+                <button class="btn btn-secondary w-auto px-8" onclick="showScreen(3)">
+                    Naar Sleepopdracht <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: SLEEPOPDRACHT (GESYNCHRONISEERD + TOUCH + MEERDERE CASUSSEN) -->
+        <div id="screen-3" class="hidden">
+            <h1 class="text-2xl font-bold mb-2">Sleepopdracht: Orden de Mutatie</h1>
+            <p class="text-gray-600 mb-4">Sleep de tekstblokjes in de juiste ASTMA-volgorde. Werkt met muis én touchscreen — alle klasgenoten zien live updates van de klas-casus.</p>
+
+            <div id="case-title">Casus wordt geladen…</div>
+
+            <div id="drag-list" class="drag-container"></div>
+
+            <div class="flex gap-3 flex-wrap my-4">
+                <button class="btn btn-shuffle" onclick="shuffleOrder()">
+                    <i class="fa-solid fa-shuffle"></i> Schud opnieuw (nieuwe casus)
+                </button>
+                <button class="btn flex-1" onclick="checkOrder()">
+                    <i class="fa-solid fa-check"></i> Controleer Volgorde
+                </button>
+            </div>
+
+            <div class="mt-4 flex justify-end">
+                <button class="btn hidden w-auto bg-green-600 hover:bg-green-700" id="next-to-4" onclick="showScreen(4)">
+                    Correct! Naar Kennischeck <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: KENNISCHECK -->
+        <div id="screen-4" class="hidden">
+            <h1 class="text-2xl font-bold mb-2">Kennischeck Mutatieleer</h1>
+            <p class="text-gray-600 text-sm mb-4">Beantwoord onderstaande 10 vragen en lever ze in. Alle antwoorden verschijnen daarna direct in de klassen-livefeed zodat we ze samen kunnen bespreken.</p>
+            <div id="quiz-container"></div>
+
+            <div class="live-feed mt-8">
+                <div class="flex justify-between items-center flex-wrap gap-3 mb-3 border-b pb-2">
+                    <h3 class="text-lg font-bold"><i class="fa-solid fa-tower-broadcast text-red-600 animate-pulse mr-2"></i>Live Antwoorden Klas: <span id="kennischeck-class-label" class="text-yellow-600"></span> <span id="kennischeck-count" class="text-xs font-semibold text-gray-500 ml-2">(0 ingeleverd)</span></h3>
+                    <select id="kc-filter-question" class="w-auto mb-0 text-sm py-1.5 px-3">
+                        <option value="all">Alle 10 vragen tonen</option>
+                        <option value="q1">Filter: Vraag 1 (Aanhef)</option>
+                        <option value="q2">Filter: Vraag 2 (Situatie)</option>
+                        <option value="q3">Filter: Vraag 3 (Filmisch schrijven)</option>
+                        <option value="q4">Filter: Vraag 4 (Maatregelen vs. Afhandeling)</option>
+                        <option value="q5">Filter: Vraag 5 (Telegramstijl &amp; doel)</option>
+                        <option value="q6">Filter: Vraag 6 (Status mutatie)</option>
+                        <option value="q7">Filter: Vraag 7 (Alinea weersomstandigheden/voertuig)</option>
+                        <option value="q8">Filter: Vraag 8 (Filmisch waarnemen)</option>
+                        <option value="q9">Filter: Vraag 9 (Gouden W's)</option>
+                        <option value="q10">Filter: Vraag 10 (Maatregelen vs. Afhandeling praktijk)</option>
+                    </select>
                 </div>
+                <p class="text-xs text-gray-500 mb-2">Hier verschijnen alle ingeleverde antwoorden realtime. Studenten die nog typen worden hier niet door gestoord.</p>
+                <div id="kennischeck-feed" class="feed-container"></div>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+                <button class="btn btn-secondary w-auto px-8" onclick="showScreen(5)">
+                    Naar PDF &amp; Digibord <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: PDF (BROWSE & WEERGAVE ENGINE) + FEEDBACK + DIGIBORD -->
+        <div id="screen-5" class="hidden">
+            <h1 class="text-2xl font-bold mb-4">Mutatie PDF, Feedback &amp; Digibord</h1>
+
+            <!-- Docent Paneel (Browse & Reset PDF Database) -->
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-4">
+                <div class="flex justify-between items-center flex-wrap gap-3 mb-2">
+                    <h3 class="text-base font-bold text-blue-900 m-0">
+                        <i class="fa-solid fa-folder-open mr-2"></i>Docent Paneel: PDF Uploaden (Harde schijf / USB)
+                    </h3>
+                    <button type="button" id="pdfResetBtn" class="btn btn-reset" style="width: auto; margin-bottom: 0; padding: 8px 14px;">
+                        <i class="fa-solid fa-trash-can"></i> Reset PDF (Leeg database)
+                    </button>
+                </div>
+                <label for="pdfUpload" class="block text-sm font-semibold text-gray-700 mb-2">Upload Mutatie (PDF vanaf harde schijf / USB):</label>
+                <input type="file" id="pdfUpload" accept="application/pdf,.pdf" class="bg-white mb-2" />
+                <div id="pdf-upload-status" class="text-sm font-semibold hidden mt-2 p-2 rounded"></div>
+            </div>
+
+            <!-- Document Weergave (Engine uit BTV 3F) -->
+            <div class="mb-6">
+                <div id="pdfViewerContainer">
+                    <div id="pdfPlaceholder" class="text-center p-8 text-gray-500">
+                        <i class="fa-solid fa-file-pdf text-4xl text-gray-400 mb-2"></i>
+                        <p class="font-semibold text-gray-700">Nog geen PDF geladen voor deze klas.</p>
+                        <p class="text-xs mt-1">Kies hierboven een PDF-bestand vanaf je harde schijf of USB-stick.</p>
+                    </div>
+                    <iframe id="pdfViewer"></iframe>
+                </div>
+                <div id="pdfViewerActions" class="hidden mt-2 flex justify-end">
+                    <a id="pdfOpenTabLink" href="#" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-800 hover:underline">
+                        <i class="fa-solid fa-up-right-from-square mr-1"></i> Open PDF in nieuw tabblad
+                    </a>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold mt-8 mb-2 border-b pb-2"><i class="fa-solid fa-comments mr-2"></i>Live Feedback over deze mutatie</h3>
+            <div class="feedback-area">
+                <textarea id="feedback-input" placeholder="Schrijf hier je opmerking of tip voor de klas..."></textarea>
+                <button class="btn btn-secondary" id="send-feedback-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Verstuur
+                </button>
+            </div>
+            <div id="feedback-feed" class="feedback-feed"></div>
+
+            <h3 class="text-lg font-bold mt-8 mb-2"><i class="fa-solid fa-chalkboard mr-2"></i>Digibord (multi‑user)</h3>
+            <div id="board-container-5">
+                <canvas id="whiteboard-5" width="1200" height="800"></canvas>
+                <div id="status-5">Status: Laden...</div>
+                <div id="trash-zone-5">🗑️</div>
+            </div>
+
+            <div class="board-toolbar">
+                <input type="text" id="wordInput-5" placeholder="Woord invoeren..." />
+                <button type="button" id="addBtn-5" class="btn">Toevoegen</button>
+                <button type="button" id="clearBtn-5" class="btn">Wis Bord</button>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+                <button class="btn btn-secondary w-auto px-8" onclick="showScreen(6)">
+                    Naar Eindopdracht <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: EINDOPDRACHT -->
+        <div id="screen-6" class="hidden">
+            <h1 class="text-2xl font-bold mb-3">Eindopdracht: Incident Laan 1914</h1>
+
+            <div class="info-block">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                    <div><strong>Locatie:</strong> Laan 1914, Amersfoort</div>
+                    <div><strong>Betrokkene:</strong> Mw. S. de Jong (±25jr)</div>
+                </div>
+            </div>
+
+            <div class="audio-player-container">
+                <label class="block text-sm font-semibold text-gray-700 mb-2"><i class="fa-solid fa-volume-high mr-2"></i>Standaard Les-audio:</label>
+                <audio controls>
+                    <source src="Laan 1914 2 (1).mp3" type="audio/mpeg" />
+                    Je browser ondersteunt dit audio-element niet.
+                </audio>
+            </div>
+
+            <div class="my-6 border-t pt-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <h3 class="font-bold text-blue-900 mb-2"><i class="fa-solid fa-folder-open mr-2"></i>M4A-bestand kiezen &amp; afspelen op alle apparaten</h3>
+                <p class="text-xs text-gray-600 mb-3">Kies een <strong>.m4a</strong> bestand vanaf je computer of memorystick. Het gekozen bestand wordt gedeeld en afgespeeld op alle ingelogde apparaten van de studenten in deze klas.</p>
+
+                <div class="flex gap-3 flex-wrap items-center">
+                    <input type="file" id="audio-file-input" accept=".m4a,audio/mp4,audio/x-m4a" class="hidden" />
+                    <button type="button" id="browse-audio-btn" class="btn btn-browse mb-0">
+                        <i class="fa-solid fa-hard-drive"></i> Blader naar .m4a (PC / USB)
+                    </button>
+                    <button type="button" id="remove-audio-btn" class="btn btn-reset text-xs py-2.5 px-4" style="width: auto; margin-bottom: 0;" disabled>
+                        <i class="fa-solid fa-trash-can"></i> Verwijder bestand
+                    </button>
+                    <span id="selected-audio-name" class="text-sm text-gray-700 font-medium flex-1 min-w-[180px]">Geen .m4a bestand gekozen</span>
+                </div>
+
+                <div id="audio-upload-status" class="mt-2 text-sm font-semibold hidden"></div>
+
+                <div class="mt-4 bg-white p-3 rounded border border-gray-200">
+                    <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
+                        <p class="text-xs font-bold text-blue-900 uppercase m-0">
+                            <i class="fa-solid fa-music mr-1"></i> M4A Player (Klas): <span id="active-audio-filename" class="font-normal text-gray-700">Geen bestand geladen</span>
+                        </p>
+                        <label class="flex items-center gap-2 text-xs font-semibold text-gray-700 cursor-pointer select-none m-0">
+                            <input type="checkbox" id="audio-master-toggle" style="width: auto; padding: 0; margin: 0;" />
+                            Bedien afspelen op alle apparaten
+                        </label>
+                    </div>
+
+                    <audio id="uploaded-audio-player" controls preload="auto" class="w-full"></audio>
+
+                    <div class="flex gap-2 flex-wrap mt-3">
+                        <button type="button" id="play-all-audio-btn" class="btn bg-green-600 hover:bg-green-700 text-xs py-2 px-4" style="width: auto; margin-bottom: 0;" disabled>
+                            <i class="fa-solid fa-play"></i> Speel af op alle apparaten
+                        </button>
+                        <button type="button" id="pause-all-audio-btn" class="btn btn-secondary text-xs py-2 px-4" style="width: auto; margin-bottom: 0;" disabled>
+                            <i class="fa-solid fa-pause"></i> Pauzeer overal
+                        </button>
+                        <button type="button" id="stop-all-audio-btn" class="btn bg-slate-600 hover:bg-slate-700 text-xs py-2 px-4" style="width: auto; margin-bottom: 0;" disabled>
+                            <i class="fa-solid fa-stop"></i> Stop / Begin
+                        </button>
+                    </div>
+
+                    <button type="button" id="audio-unlock-btn" class="btn bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-bold mt-3 mb-0 hidden">
+                        <i class="fa-solid fa-volume-high"></i> Klik hier om het gekozen .m4a bestand mee te luisteren
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <h3 class="text-lg font-bold mb-2"><i class="fa-solid fa-pen-clip mr-2"></i>Jouw Mutatie (OVT)</h3>
+                    <p class="text-xs text-gray-500 mb-2">Typ hieronder jouw hoofdmutatie. Klik op 'Verstuur mutatie naar klas' om live te delen met collega's.</p>
+                    <textarea id="final-mutation" placeholder="Begin hier met typen van je hoofdmutatie in OVT..." class="h-36 mb-4"></textarea>
+
+                    <h3 class="text-md font-bold text-blue-900 mb-2 border-t pt-3">Extra mutatie-notities</h3>
+                    <label class="text-xs font-bold text-gray-600 uppercase">Notitie Mutatie 1:</label>
+                    <textarea id="mutation1" placeholder="Notitie mutatie 1..." class="h-20 mb-2"></textarea>
+
+                    <label class="text-xs font-bold text-gray-600 uppercase">Notitie Mutatie 2:</label>
+                    <textarea id="mutation2" placeholder="Notitie mutatie 2..." class="h-20 mb-2"></textarea>
+
+                    <label class="text-xs font-bold text-gray-600 uppercase">Notitie Mutatie 3:</label>
+                    <textarea id="mutation3" placeholder="Notitie mutatie 3..." class="h-20 mb-3"></textarea>
+
+                    <button id="submit-mutation-btn" class="btn bg-green-600 hover:bg-green-700 py-3 text-base">
+                        <i class="fa-solid fa-paper-plane"></i> Verstuur mutatie naar klas
+                    </button>
+                </div>
+
+                <div class="live-feed">
+                    <div class="flex justify-between items-center mb-3 border-b pb-2">
+                        <h3 class="text-lg font-bold"><i class="fa-solid fa-tower-broadcast text-red-600 animate-pulse mr-2"></i>Live Feed Klas: <span id="current-class-label" class="text-yellow-600"></span></h3>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-2">Hier verschijnen alle inzendingen van je klasgenoten realtime. Je kunt onder elke mutatie reageren.</p>
+                    <div id="class-feed" class="feed-container"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 border-t pt-4 flex justify-start">
+                <button class="btn btn-secondary" onclick="showScreen(5)">
+                    <i class="fa-solid fa-arrow-left"></i> Terug naar PDF &amp; Digibord
+                </button>
             </div>
         </div>
     </div>
-</div>
 
-<script>
-    (function() {
+    <!-- Custom Modal Container for Dialogs (Replaces alert & confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border-t-8 border-[#003082] transform transition-all">
+            <h3 id="modal-title" class="text-xl font-bold text-[#003082] mb-3">Melding</h3>
+            <p id="modal-message" class="text-gray-700 text-sm mb-6 leading-relaxed">Berichttekst...</p>
+            <div class="flex justify-end gap-3" id="modal-buttons">
+                <button id="modal-btn-confirm" class="btn mb-0 w-auto px-6">OK</button>
+                <button id="modal-btn-cancel" class="btn btn-secondary mb-0 w-auto px-6 hidden">Annuleren</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove, push, update, get, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+        // Hoofd Firebase Configuratie (Mutatieles 1: Digibord, Sleepopdracht, Kennischeck, Feedback, Live Feed, Audio)
         const firebaseConfig = {
-            apiKey: "AIzaSyBj8dXkl1rEfyx54_MDy_tYd2P7kAeU8VQ",
-            authDomain: "q2les3samirgem.firebaseapp.com",
-            databaseURL: "https://q2les3samirgem-default-rtdb.europe-west1.firebasedatabase.app",
-            projectId: "q2les3samirgem",
-            storageBucket: "q2les3samirgem.firebasestorage.app",
-            messagingSenderId: "8681998187",
-            appId: "1:8681998187:web:fd08067494a010dc572e2e"
+            apiKey: "AIzaSyCJ5of6K5MRFXMOiEqEyZxZbs1xoJtXuN8",
+            authDomain: "mutatieles-q1.firebaseapp.com",
+            databaseURL: "https://mutatieles-q1-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "mutatieles-q1",
+            storageBucket: "mutatieles-q1.appspot.com",
+            messagingSenderId: "102871328901",
+            appId: "1:102871328901:web:531b26daebef374a2b978c"
         };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
 
-        const studentNameInput = document.getElementById('studentName');
-        const classSelect = document.getElementById('classSelect');
-        const loginBtn = document.getElementById('loginBtn');
-        const loginStatus = document.getElementById('loginStatus');
-        const pdfViewer = document.getElementById('pdfViewerContainer');
-        const pdfUpload = document.getElementById('pdfUpload');
-        const uploadPdfBtn = document.getElementById('uploadPdfBtn');
-        const hardResetBtn = document.getElementById('hardResetBtn');
-        const currentClassBadge = document.getElementById('currentClassBadge');
-        const sendFeedbackBtn = document.getElementById('sendFeedbackBtn');
-        const feedbackStatus = document.getElementById('feedbackStatus');
-        const feedEntries = document.getElementById('feedEntries');
-        const feedCount = document.getElementById('feedCount');
-        const checklistContainer = document.getElementById('checklistContainer');
+        // PDF Browse & Weergave Engine Firebase Configuratie (uit BTV 3F)
+        const pdfFirebaseConfig = {
+            apiKey: "AIzaSyBOo2LzR1IBnsiBR2SCwPJABtaRv0tpKQ4",
+            authDomain: "speeltuin-recherche.firebaseapp.com",
+            databaseURL: "https://speeltuin-recherche-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "speeltuin-recherche",
+            storageBucket: "speeltuin-recherche.firebasestorage.app",
+            messagingSenderId: "499912834123",
+            appId: "1:499912834123:web:3c84cbf4d5eb13131961ce"
+        };
 
-        let currentUser = '';
-        let currentClass = 'ALPHA';
-        let isLoggedIn = false;
-        let pdfDataURL = null;
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const storage = getStorage(app);
 
-        const items = [
-            "beschrijft in de inleiding van de tekst de aanleiding tot het schrijven van dit proces-verbaal.",
-            "beschrijft het decor op de juiste wijze.",
-            "beschrijft in de kern relevante waarnemingen en handelingen.",
-            "beschrijft in het slot de afhandeling en overige relevante informatie.",
-            "beschrijft zoveel mogelijk de 7 Gouden W's.",
-            "gebruikt de redenen van wetenschap op de juiste manier.",
-            "beschrijft goederen en personen op de juiste manier.",
-            "schrijft feitelijk en eenduidig.",
-            "schrijft relevante plaatsen, data en tijdstippen op de juiste manier.",
-            "deelt de tekst van het proces-verbaal op in alinea's.",
-            "schrijft de gebeurtenissen in chronologische volgorde.",
-            "gebruikt juiste signaalwoorden en voegwoorden.",
-            "gebruikt juiste verwijswoorden.",
-            "past de schrijfstijl aan de lezer aan.",
-            "is consistent in het benoemen van betrokkenen en voorwerpen in het proces-verbaal.",
-            "gebruikt woorden en vaste zinsdelen op de juiste manier.",
-            "gebruikt hoofdletters op de juiste manier.",
-            "gebruikt leestekens op de juiste manier.",
-            "schrijft zinnen die grammaticaal correct zijn.",
-            "spelt woorden op de juiste manier.",
-            "spelt werkwoorden op de juiste manier."
+        const pdfApp = initializeApp(pdfFirebaseConfig, "pdfEngineApp");
+        const pdfDb = getDatabase(pdfApp);
+
+        // State Variables
+        let uName = "";
+        let uClass = "";
+        let dragListener = null;
+
+        // Draft storage to prevent keystroke loss during live updates
+        const draftReplyTexts = {};
+
+        // Custom Modal replacement for alert & confirm
+        window.customModal = function({ title = "Melding", message = "", isConfirm = false, onConfirm = null }) {
+            const modal = document.getElementById('custom-modal');
+            const titleEl = document.getElementById('modal-title');
+            const msgEl = document.getElementById('modal-message');
+            const btnConfirm = document.getElementById('modal-btn-confirm');
+            const btnCancel = document.getElementById('modal-btn-cancel');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (isConfirm) {
+                btnCancel.classList.remove('hidden');
+                btnConfirm.textContent = "Ja, uitvoeren";
+            } else {
+                btnCancel.classList.add('hidden');
+                btnConfirm.textContent = "Begrepen";
+            }
+
+            modal.classList.remove('hidden');
+
+            const handleConfirm = () => {
+                modal.classList.add('hidden');
+                btnConfirm.removeEventListener('click', handleConfirm);
+                btnCancel.removeEventListener('click', handleCancel);
+                if (onConfirm) onConfirm();
+            };
+
+            const handleCancel = () => {
+                modal.classList.add('hidden');
+                btnConfirm.removeEventListener('click', handleConfirm);
+                btnCancel.removeEventListener('click', handleCancel);
+            };
+
+            btnConfirm.onclick = handleConfirm;
+            btnCancel.onclick = handleCancel;
+        };
+
+        // ===== DIGIBORD PRO - TOUCH & MULTI-USER (SCHERM 2 & SCHERM 5) =====
+        let digibordInitDone = false;
+        let boardDataListener = null;
+        let boardConnListener = null;
+        let boardObjects = {};
+        let boardEntries = [];
+        const boardRenderers = [];
+        const boardStatusUpdaters = [];
+
+        function renderSingleBoard(canvas, draggedId) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            boardEntries.forEach(([key, obj]) => {
+                if (!obj) return;
+                const isSel = key === draggedId;
+                if (obj.type === 'text') {
+                    ctx.font = "bold 24px Arial";
+                    ctx.fillStyle = isSel ? "#003082" : "#333";
+                    ctx.fillText(obj.text, obj.x, obj.y);
+                    if (isSel) {
+                        ctx.strokeStyle = "#003082";
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeRect(obj.x - 5, obj.y - 30, ctx.measureText(obj.text).width + 10, 40);
+                    }
+                } else if (obj.type === 'path' && obj.points && obj.points.length > 0) {
+                    ctx.strokeStyle = "#4b5563";
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(obj.points[0].x, obj.points[0].y);
+                    obj.points.forEach(p => ctx.lineTo(p.x, p.y));
+                    ctx.stroke();
+                }
+            });
+        }
+
+        function redrawAllBoards() {
+            boardRenderers.forEach(fn => fn());
+        }
+
+        function setupBoardInstance({ canvasId, statusId, trashId, inputId, addBtnId, clearBtnId }) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const statusLabel = document.getElementById(statusId);
+            const trashZone = document.getElementById(trashId);
+            const wordInput = document.getElementById(inputId);
+            const addBtn = document.getElementById(addBtnId);
+            const clearBtn = document.getElementById(clearBtnId);
+
+            let isDrawing = false, isDragging = false;
+            let draggedId = null;
+            let currentPathId = null;
+            let offsetX = 0, offsetY = 0;
+
+            boardRenderers.push(() => renderSingleBoard(canvas, draggedId));
+
+            const updateStatusUI = (isOnline) => {
+                if (!statusLabel) return;
+                if (isOnline) {
+                    statusLabel.innerText = "● LIVE";
+                    statusLabel.classList.add('online');
+                } else {
+                    statusLabel.innerText = "Status: Verbinden...";
+                    statusLabel.classList.remove('online');
+                }
+            };
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const touch = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+                const clientX = touch ? touch.clientX : e.clientX;
+                const clientY = touch ? touch.clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height),
+                    rawX: clientX,
+                    rawY: clientY
+                };
+            };
+
+            const startAction = (e) => {
+                if (!uClass) return;
+                const { x, y } = getPos(e);
+                draggedId = null;
+                isDragging = false;
+
+                const entries = boardEntries.slice().reverse();
+                for (const [id, obj] of entries) {
+                    if (obj && obj.type === 'text') {
+                        ctx.font = "bold 24px Arial";
+                        const w = ctx.measureText(obj.text).width;
+                        if (x > obj.x - 10 && x < obj.x + w + 10 && y > obj.y - 35 && y < obj.y + 15) {
+                            draggedId = id;
+                            isDragging = true;
+                            offsetX = x - obj.x;
+                            offsetY = y - obj.y;
+                            renderSingleBoard(canvas, draggedId);
+                            return;
+                        }
+                    }
+                }
+                isDrawing = true;
+                const newPathRef = push(ref(db, `mutatieles/${uClass}/board`));
+                currentPathId = newPathRef.key;
+                set(newPathRef, { type: 'path', points: [{ x, y }] });
+            };
+
+            const moveAction = (e) => {
+                if (!isDragging && !isDrawing) return;
+                if (!uClass) return;
+                const { x, y, rawX, rawY } = getPos(e);
+
+                if (isDragging && draggedId) {
+                    update(ref(db, `mutatieles/${uClass}/board/${draggedId}`), { x: x - offsetX, y: y - offsetY });
+                    const tRect = trashZone.getBoundingClientRect();
+                    trashZone.classList.toggle('active', rawX > tRect.left && rawX < tRect.right && rawY > tRect.top && rawY < tRect.bottom);
+                } else if (isDrawing && currentPathId) {
+                    const path = boardObjects[currentPathId];
+                    if (path && path.points) {
+                        const lastP = path.points[path.points.length - 1];
+                        if (Math.hypot(x - lastP.x, y - lastP.y) > 5) {
+                            update(ref(db, `mutatieles/${uClass}/board/${currentPathId}`), {
+                                points: [...path.points, { x, y }]
+                            });
+                        }
+                    }
+                }
+            };
+
+            const stopAction = () => {
+                if (isDragging && draggedId && trashZone.classList.contains('active') && uClass) {
+                    remove(ref(db, `mutatieles/${uClass}/board/${draggedId}`));
+                }
+                const wasDragging = isDragging;
+                isDrawing = isDragging = false;
+                draggedId = currentPathId = null;
+                trashZone.classList.remove('active');
+                if (wasDragging) renderSingleBoard(canvas, null);
+            };
+
+            canvas.addEventListener('mousedown', startAction);
+            window.addEventListener('mousemove', moveAction);
+            window.addEventListener('mouseup', stopAction);
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startAction(e);
+            }, { passive: false });
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging && !isDrawing) return;
+                e.preventDefault();
+                moveAction(e);
+            }, { passive: false });
+            window.addEventListener('touchend', stopAction);
+            window.addEventListener('touchcancel', stopAction);
+
+            if (addBtn && wordInput) {
+                const addWord = () => {
+                    const val = wordInput.value.trim();
+                    if (val && uClass) {
+                        push(ref(db, `mutatieles/${uClass}/board`), { type: 'text', text: val, x: 150, y: 150 });
+                        wordInput.value = '';
+                    }
+                };
+                addBtn.onclick = addWord;
+                wordInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addWord();
+                    }
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.onclick = () => {
+                    if (!uClass) return;
+                    window.customModal({
+                        title: "Bord wissen",
+                        message: "Hele bord wissen?",
+                        isConfirm: true,
+                        onConfirm: () => {
+                            remove(ref(db, `mutatieles/${uClass}/board`));
+                        }
+                    });
+                };
+            }
+
+            return updateStatusUI;
+        }
+
+        function initDigibord() {
+            if (!uClass) return;
+
+            if (!digibordInitDone) {
+                digibordInitDone = true;
+
+                const update2 = setupBoardInstance({
+                    canvasId: 'whiteboard',
+                    statusId: 'status',
+                    trashId: 'trash-zone',
+                    inputId: 'wordInput',
+                    addBtnId: 'addBtn',
+                    clearBtnId: 'clearBtn'
+                });
+                if (update2) boardStatusUpdaters.push(update2);
+
+                const update5 = setupBoardInstance({
+                    canvasId: 'whiteboard-5',
+                    statusId: 'status-5',
+                    trashId: 'trash-zone-5',
+                    inputId: 'wordInput-5',
+                    addBtnId: 'addBtn-5',
+                    clearBtnId: 'clearBtn-5'
+                });
+                if (update5) boardStatusUpdaters.push(update5);
+
+                if (boardConnListener) boardConnListener();
+                boardConnListener = onValue(ref(db, ".info/connected"), (snap) => {
+                    const isOnline = !!snap.val();
+                    boardStatusUpdaters.forEach(fn => fn(isOnline));
+                });
+            }
+
+            if (boardDataListener) boardDataListener();
+            boardDataListener = onValue(ref(db, `mutatieles/${uClass}/board`), (snap) => {
+                boardObjects = snap.val() || {};
+                boardEntries = [];
+                snap.forEach((child) => {
+                    boardEntries.push([child.key, child.val()]);
+                });
+                redrawAllBoards();
+            });
+        }
+
+        // ===== SLEEPOPDRACHT – 5 CASUSSEN (zonder alineanamen Aanleiding/Situatie/Toedracht/Maatregelen/Afhandeling) =====
+        const allCases = [
+            {
+                title: 'Casus 1: Verwarde vrouw op de Laan 1914',
+                blocks: [
+                    '<strong>*:</strong> Op woensdag 12 augustus 2026, rond 9.45 uur, was ik, RAPP J. Voordewind, aspirant agent bij de eenheid Leusden, op de sintelbaan Loes van Overeemlaan 35 te Leusden bezig met mijn voetsurveillance. Ik kreeg een melding van een medewerker van het OC betreffende een verwarde vrouw op de Laan 1914 te Amersfoort. Signalement: ±25jr, zwarte jas.',
+                    '<strong>*:</strong> Rond 10.00 uur kwam ik ter plaatse. De sintelbaan is een geasfalteerde weg die een ovale vorm rondloopt met twee wit-blauwe gebouwtjes. Vanaf de oprijlijn trof ik voor het achterste gebouwtje mw. De Jong aan. Zij maakte een verwarde indruk en liep doelloos heen en terug.',
+                    '<strong>*:</strong> Ik sprak mw. aan en vroeg haar naam. Zij verklaarde dat zij Hendrika de Jong heet. Ik hoorde haar zeggen dat zij zocht naar een sportzaak waarvan zij de naam niet kende en dat haar vriend daar werkzaam was. Mw. was gedesoriënteerd, onrustig, maakte moeilijk oogcontact en keek weg bij vragen.',
+                    '<strong>*:</strong> Ik heb mw. voorgesteld om haar naar haar woning te begeleiden voor nader onderzoek naar haar welzijn. Mw. stemde hier na korte aarzeling mee in.',
+                    '<strong>*:</strong> Mw. onder begeleiding naar haar wooncomplex overgebracht. Mutatie gedeeld met wijkagent t.b.v. verdere zorgopvolging.'
+                ]
+            },
+            {
+                title: 'Casus 2: Winkeldiefstal supermarkt',
+                blocks: [
+                    '<strong>*:</strong> Op donderdag 4 september 2026, rond 15.20 uur, was ik, RAPP M. Bakker, agent bij basiseenheid Amersfoort-Centrum, belast met de afhandeling van een melding van winkeldiefstal bij supermarkt Jumbo aan de Utrechtseweg 112 te Amersfoort.',
+                    '<strong>*:</strong> Rond 15.35 uur kwam ik ter plaatse. Het was bewolkt met lichte regen. Voor de ingang stond een medewerker van de winkel met 1 verdachte: man, ±30jr, 1.80m, donkerblauwe jas, grijze capuchon, zwarte sportschoenen.',
+                    '<strong>*:</strong> Ik zag dat de verdachte door de medewerker werd tegengehouden nabij de kassa. Ik hoorde de medewerker verklaren dat hij de verdachte goederen in zijn jaszak zag stoppen zonder te betalen. Op camerabeelden zag ik dat verdachte blikjes energiedrank en koffie verstopte.',
+                    '<strong>*:</strong> Verdachte aangehouden ter zake diefstal en overgebracht naar het politiebureau. Aangifte opgenomen van de winkelier en goederen in beslag genomen.',
+                    '<strong>*:</strong> Verdachte in verzekering gesteld. Mutatie gedeeld met het team t.b.v. veelplegersregistratie. Zaak afgedaan via ZSM.'
+                ]
+            },
+            {
+                title: 'Casus 3: Verkeersongeval met letsel',
+                blocks: [
+                    '<strong>*:</strong> Op vrijdag 19 september 2026, rond 17.45 uur, was ik, RAPP S. Hendriks, agent bij basiseenheid Leusden, op de Leusderweg ter hoogte van de rotonde Baliplein bezig met verkeerscontrole. Spoedmelding ontvangen van OC betreft ongeval N226.',
+                    '<strong>*:</strong> Rond 17.55 uur kwam ik ter plaatse op de voorrangsweg. Zicht was goed, druk verkeer. Aangetroffen: personenauto (VW Golf, zwart, 1-ABC-23) en omgevallen fiets. Slachtoffer: vrouw, ±55jr, liggend op fietspad.',
+                    '<strong>*:</strong> Ik zag dat de auto op de weghelft van de fietser stond. Ik hoorde getuige verklaren dat automobilist rechtsaf sloeg en fietser over het hoofd zag. Ik zag dat bestuurder geschrokken was en zag bij slachtoffer hoofdwond en armletsel.',
+                    '<strong>*:</strong> Direct 112 gebeld t.b.v. ambulance. Omgeving afgezet en EHBO verleend. Ademanalyse bij bestuurder afgenomen (0,0 ugl). Verkeer omgeleid.',
+                    '<strong>*:</strong> Slachtoffer overgebracht naar ziekenhuis. Auto geborgen door takelbedrijf. Verkeersongevallenanalyse ingeschakeld. Mutatie naar verkeerspolitie.'
+                ]
+            },
+            {
+                title: 'Casus 4: Overlast jeugd / vernieling bushokje',
+                blocks: [
+                    '<strong>*:</strong> Op zaterdag 27 september 2026, rond 22.30 uur, was ik, RAPP T. Visser, agent bij basiseenheid Amersfoort-Noord, bezig met surveillance op de Birkstraat. Melding OC ontvangen betreft overlast jeugd bij bushalte Groningerstraat.',
+                    '<strong>*:</strong> Ter plaatse rond 22.40 uur. Donker en droog. Aangetroffen: groep van 6 jongeren (mannelijk, ±14-17jr) in donkere kleding bij vernield bushokje met gebroken glas op de grond. Één jongen met honkbalknuppel.',
+                    '<strong>*:</strong> Ik zag de groep opsplitsen en wegrennen bij mijn nadering. Ik zag dat de jongen met de knuppel deze in de bosjes gooide. Ik zag dat een tweede jongen bleef staan. Er hing een sterke henneplucht.',
+                    '<strong>*:</strong> Bleven staan jongen staande gehouden. Honkbalknuppel veiliggesteld. Identiteit vastgesteld en ouders gebeld. Melding gemaakt bij gemeente voor herstel abri.',
+                    '<strong>*:</strong> Jongen overgedragen aan ouders. Mutatie gedeeld met jeugdagent en wijkagent t.b.v. dossieropbouw.'
+                ]
+            },
+            {
+                title: 'Casus 5: Vermissing demente bejaarde',
+                blocks: [
+                    '<strong>*:</strong> Op maandag 6 oktober 2026, rond 20.15 uur, was ik, RAPP L. Dekker, op het bureau bezig met mutatieafhandeling. Melding OC ontvangen betreft vermissing demente man (82jr) uit zorgcentrum De Lichtenberg.',
+                    '<strong>*:</strong> Rond 20.30 uur ter plaatse bij het zorgcomplex. Het was donker en 8°C. Kamer van betrokkene was leeg, jas en schoenen weg. Signalement: man, 82jr, grijs haar, bruine bril, grijze jas.',
+                    '<strong>*:</strong> Verzorgende verklaarde dat betrokkene rond 19.30 uur voor het laatst gezien was. Op camerabeelden zag ik dat hij om 19.45 uur de hoofdingang verliet richting het park.',
+                    '<strong>*:</strong> Burgernet opgestart. Speurhond ingezet in het park. Foto verspreid onder surveillance-eenheden. Buurtonderzoek in de omgeving opgestart.',
+                    '<strong>*:</strong> Betrokkene om 22.10 uur aangetroffen op bankje in het park, onderkoeld. Overgedragen aan ambulance. Mutatie gedeeld met wijkagent.'
+                ]
+            }
         ];
 
-        function buildChecklist() {
-            let html = '';
-            items.forEach((desc, index) => {
-                const num = index + 1;
-                html += `
-                    <div class="item">
-                        <div class="num">${num}.</div>
-                        <div class="desc">
-                            <div style="font-weight:500; margin-bottom:2px;">${desc}</div>
-                            <textarea id="item_${num}" placeholder="Schrijf hier je feedback..." rows="2"></textarea>
-                        </div>
-                    </div>
-                `;
-            });
-            checklistContainer.innerHTML = html;
-        }
-        buildChecklist();
+        let currentCaseIndex = -1;
 
-        // AANGEPAST: PDF renderen via <object> + parameters zonder ingebouwde scrollbalken
-        function renderPDF(pdfBase64OrUrl) {
-            if (!pdfBase64OrUrl) {
-                pdfViewer.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; height:100%; color:#8a9bb5; flex-direction:column;">
-                    <span style="font-size:3rem;">📄</span>
-                    <p>Geen PDF geüpload. Docent kan een PDF toevoegen.</p>
-                </div>`;
+        // ===== SCHERM 5: BROWSE & WEERGAVE ENGINE (GEËXTRAHEERD UIT BTV 3F) =====
+        let pdfEngineInitDone = false;
+        let pdfListenerUnsub = null;
+        let latestPdfBase64 = null;
+        let currentRenderedPdfBase64 = undefined;
+        let pdfNeedsRender = false;
+        let currentPdfBlobUrl = null;
+
+        function dataUrlToBlobUrl(dataUrl) {
+            try {
+                if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
+                const commaIdx = dataUrl.indexOf(',');
+                if (commaIdx === -1) return dataUrl;
+                const b64 = dataUrl.slice(commaIdx + 1).replace(/\s+/g, '');
+                const byteChars = atob(b64);
+                const len = byteChars.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = byteChars.charCodeAt(i);
+                }
+                const blob = new Blob([bytes], { type: 'application/pdf' });
+                return URL.createObjectURL(blob);
+            } catch (e) {
+                return dataUrl;
+            }
+        }
+
+        function setPdfUploadStatus(msg, type = 'info') {
+            const statusEl = document.getElementById('pdf-upload-status');
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.classList.remove('hidden');
+            if (type === 'success') {
+                statusEl.style.background = '#d4edda';
+                statusEl.style.color = '#155724';
+            } else if (type === 'error') {
+                statusEl.style.background = '#f8d7da';
+                statusEl.style.color = '#721c24';
+            } else {
+                statusEl.style.background = '#d1ecf1';
+                statusEl.style.color = '#0c5460';
+            }
+        }
+
+        function renderPdfViewer() {
+            const screen5 = document.getElementById('screen-5');
+            const pdfViewer = document.getElementById('pdfViewer');
+            const pdfPlaceholder = document.getElementById('pdfPlaceholder');
+            const pdfViewerActions = document.getElementById('pdfViewerActions');
+            const pdfOpenTabLink = document.getElementById('pdfOpenTabLink');
+
+            if (!pdfViewer || !pdfPlaceholder) return;
+
+            // Voorkom lege PDF-weergave bij laden in een verborgen tabblad
+            if (screen5 && screen5.classList.contains('hidden')) {
+                pdfNeedsRender = true;
                 return;
             }
-            pdfViewer.innerHTML = `<object data="${pdfBase64OrUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf" style="width:100%; height:100%; border:none;"></object>`;
-        }
 
-        function loadPdfForClass(className) {
-            const pdfRef = db.ref('classes/' + className + '/pdf');
-            pdfRef.once('value').then(snapshot => {
-                const val = snapshot.val();
-                if (val && val.data) {
-                    pdfDataURL = val.data;
-                    renderPDF(pdfDataURL);
-                } else {
-                    pdfDataURL = null;
-                    renderPDF(null);
+            if (!pdfNeedsRender && latestPdfBase64 === currentRenderedPdfBase64) {
+                return;
+            }
+
+            pdfNeedsRender = false;
+            currentRenderedPdfBase64 = latestPdfBase64;
+
+            if (currentPdfBlobUrl) {
+                try { URL.revokeObjectURL(currentPdfBlobUrl); } catch (e) {}
+                currentPdfBlobUrl = null;
+            }
+
+            if (latestPdfBase64 && typeof latestPdfBase64 === 'string') {
+                const displayUrl = dataUrlToBlobUrl(latestPdfBase64);
+                if (displayUrl.startsWith('blob:')) {
+                    currentPdfBlobUrl = displayUrl;
                 }
-            }).catch(err => {
-                console.warn('PDF laadfout:', err);
-                renderPDF(null);
-            });
+                pdfViewer.src = displayUrl;
+                pdfViewer.style.display = 'block';
+                pdfPlaceholder.style.display = 'none';
+                if (pdfOpenTabLink && pdfViewerActions) {
+                    pdfOpenTabLink.href = displayUrl;
+                    pdfViewerActions.classList.remove('hidden');
+                }
+            } else {
+                pdfViewer.style.display = 'none';
+                pdfViewer.removeAttribute('src');
+                pdfPlaceholder.style.display = 'block';
+                if (pdfViewerActions) pdfViewerActions.classList.add('hidden');
+                if (pdfOpenTabLink) pdfOpenTabLink.href = '#';
+            }
         }
 
-        function startLiveFeed(className) {
-            const feedRef = db.ref('classes/' + className + '/feedback');
-            feedRef.off();
-            feedRef.on('value', snapshot => {
-                const data = snapshot.val();
-                let html = '';
-                let count = 0;
-                if (data) {
-                    const keys = Object.keys(data);
-                    count = keys.length;
-                    const entries = keys.map(k => ({ key: k, ...data[k] }));
-                    entries.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
-                    entries.forEach(entry => {
-                        const naam = entry.student || 'anoniem';
-                        const feedbackObj = entry.feedback || {};
-                        let feedbackText = '';
-                        for (let i = 1; i <= 21; i++) {
-                            const val = feedbackObj[i] || '';
-                            if (val.trim() !== '') {
-                                feedbackText += `● ${i}. ${val.trim()}\n`;
-                            }
+        function initPdfEngine() {
+            if (!uClass) return;
+
+            const pdfUpload = document.getElementById('pdfUpload');
+            const pdfResetBtn = document.getElementById('pdfResetBtn');
+            const pdfPath = `classes/${uClass.toUpperCase()}/mutatieles1_pdf`;
+
+            if (!pdfEngineInitDone) {
+                pdfEngineInitDone = true;
+
+                // Docent PDF upload (Lokaal/USB -> Base64 opslaan naar Firebase Database voor de specifieke klas)
+                if (pdfUpload) {
+                    pdfUpload.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+
+                        if (!uClass) {
+                            window.customModal({ title: "Attentie", message: "Log eerst in met je naam en klas." });
+                            e.target.value = '';
+                            return;
                         }
-                        if (!feedbackText) feedbackText = '(geen feedback ingevuld)';
-                        html += `
-                            <div class="entry">
-                                <strong>${naam}</strong>
-                                <div class="feedback-text">${feedbackText.replace(/\n/g, '<br>')}</div>
-                            </div>
-                        `;
+
+                        if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+                            setPdfUploadStatus(`Bezig met laden en uploaden van "${file.name}"...`, 'info');
+                            const reader = new FileReader();
+                            reader.onload = async function(evt) {
+                                const pdfBase64 = evt.target.result;
+                                try {
+                                    await set(ref(pdfDb, `classes/uClass.toUpperCase()/mutatieles1pdf`),pdfBase64);setPdfUploadStatus(`✅"{file.name}" is geüpload en zichtbaar voor klas ${uClass}.`, 'success');
+                                } catch (err) {
+                                    console.error("PDF opslaan mislukt:", err);
+                                    setPdfUploadStatus(`Fout bij opslaan van PDF: ${err.message}`, 'error');
+                                    window.customModal({
+                                        title: "Upload mislukt",
+                                        message: "Het opslaan van de PDF is mislukt (mogelijk is het bestand te groot voor de database): " + err.message
+                                    });
+                                } finally {
+                                    e.target.value = '';
+                                }
+                            };
+                            reader.onerror = () => {
+                                setPdfUploadStatus("Fout bij lezen van het PDF-bestand.", 'error');
+                                e.target.value = '';
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            window.customModal({ title: "Ongeldig bestand", message: "Selecteer a.u.b. een geldig PDF-bestand." });
+                            e.target.value = '';
+                        }
                     });
                 }
-                if (!html) html = '<div style="color:#7a8aa0; text-align:center; padding:20px;">Nog geen feedback</div>';
-                feedEntries.innerHTML = html;
-                feedCount.textContent = count;
+
+                // Resetknop om de PDF uit de database te verwijderen en de database leeg te houden
+                if (pdfResetBtn) {
+                    pdfResetBtn.addEventListener('click', () => {
+                        if (!uClass) return;
+                        window.customModal({
+                            title: "Reset PDF / Database legen",
+                            message: `Weet je zeker dat je de geüploade PDF voor klas ${uClass} wilt verwijderen uit de database? (Live feedback en het digibord blijven bewaard.)`,
+                            isConfirm: true,
+                            onConfirm: async () => {
+                                try {
+                                    await remove(ref(pdfDb, `classes/${uClass.toUpperCase()}/mutatieles1_pdf`));
+                                    if (pdfUpload) pdfUpload.value = '';
+                                    setPdfUploadStatus(`🗑️ PDF verwijderd; database voor klas ${uClass} is geleegd.`, 'info');
+                                } catch (err) {
+                                    window.customModal({ title: "Fout", message: "Fout bij resetten: " + err.message });
+                                }
+                            }
+                        });
+                    });
+                }
+            }
+
+            // Luister realtime en geïsoleerd naar wijzigingen van alleen de PDF
+            if (pdfListenerUnsub) pdfListenerUnsub();
+            pdfListenerUnsub = onValue(ref(pdfDb, pdfPath), (snapshot) => {
+                latestPdfBase64 = snapshot.val();
+                renderPdfViewer();
             });
         }
 
-        function sendFeedback() {
-            if (!isLoggedIn) {
-                feedbackStatus.textContent = '⚠️ Log eerst in';
-                return;
-            }
-            const feedbackData = {};
-            let anyFilled = false;
-            for (let i = 1; i <= 21; i++) {
-                const textarea = document.getElementById(`item_${i}`);
-                if (textarea) {
-                    const val = textarea.value.trim();
-                    feedbackData[i] = val;
-                    if (val !== '') anyFilled = true;
-                }
-            }
-            if (!anyFilled) {
-                feedbackStatus.textContent = '✏️ Vul ten minste één veld in';
-                return;
-            }
+        // ===== SCHERM 5: LIVE FEEDBACK (LOSGEKOPPELD VAN PDF ZODAT ER GEEN HINDER IS) =====
+        let feedbackListenerUnsub = null;
+        let feedbackBtnBound = false;
 
-            const feedbackRef = db.ref('classes/' + currentClass + '/feedback');
-            const newRef = feedbackRef.push();
-            newRef.set({
-                student: currentUser,
-                feedback: feedbackData,
-                timestamp: Date.now()
-            }).then(() => {
-                feedbackStatus.textContent = '✅ Verzonden!';
-                for (let i = 1; i <= 21; i++) {
-                    const textarea = document.getElementById(`item_${i}`);
-                    if (textarea) textarea.value = '';
+        function initScreen5Feedback() {
+            if (!uClass) return;
+
+            if (feedbackListenerUnsub) feedbackListenerUnsub();
+            const feedbackRef = ref(db, `mutatieles/${uClass}/feedback`);
+            feedbackListenerUnsub = onValue(feedbackRef, (snap) => {
+                const feed = document.getElementById('feedback-feed');
+                if (!feed) return;
+                const prevScrollTop = feed.scrollTop;
+                feed.innerHTML = '';
+                const data = snap.val();
+                if (data) {
+                    Object.values(data)
+                        .filter(item => item && typeof item === 'object')
+                        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                        .forEach(item => {
+                            const div = document.createElement('div');
+                            div.className = 'feedback-msg';
+                            div.innerHTML = `<strong>${escapeHtml(item.author || 'Onbekend')}:</strong> ${escapeHtml(item.text || '')}`;
+                            feed.appendChild(div);
+                        });
+                } else {
+                    feed.innerHTML = '<p class="text-sm text-gray-500 italic text-center m-0 py-2">Nog geen feedback geplaatst voor deze klas.</p>';
                 }
-                setTimeout(() => feedbackStatus.textContent = '', 3000);
-            }).catch(err => {
-                feedbackStatus.textContent = '❌ Fout: ' + err.message;
+                feed.scrollTop = prevScrollTop;
             });
+
+            const sendFeedbackBtn = document.getElementById('send-feedback-btn');
+            const feedbackInput = document.getElementById('feedback-input');
+            if (sendFeedbackBtn && feedbackInput && !feedbackBtnBound) {
+                feedbackBtnBound = true;
+                sendFeedbackBtn.addEventListener('click', async () => {
+                    const text = feedbackInput.value.trim();
+                    if (!text) {
+                        window.customModal({ title: "Invoer vereist", message: "Typ eerst een opmerking." });
+                        return;
+                    }
+                    if (!uClass || !uName) return;
+                    sendFeedbackBtn.disabled = true;
+                    try {
+                        const newRef = push(ref(db, `mutatieles/${uClass}/feedback`));
+                        await set(newRef, {
+                            author: uName,
+                            text: text,
+                            timestamp: Date.now()
+                        });
+                        feedbackInput.value = '';
+                    } catch (err) {
+                        console.error('Feedback versturen mislukt:', err);
+                        window.customModal({ title: "Fout", message: "Feedback versturen mislukt: " + err.message });
+                    } finally {
+                        sendFeedbackBtn.disabled = false;
+                    }
+                });
+            }
         }
 
-        function hardReset() {
-            if (!confirm(`⚠️ WAARSCHUWING: Dit verwijdert ALLE data uit klas ${currentClass}.\n\n- Alle feedback\n- De geüploade PDF\n\nWeet je het zeker?`)) return;
-            if (!confirm(`Laatste kans: echt ALLES uit ${currentClass} verwijderen?`)) return;
+        // ===== SLEEPOPDRACHT – POINTER EVENTS (MUIS + TOUCH) =====
+        let isDraggingLocally = false;
+        let dragState = null;
+        let renderedCaseIndex = -1;
 
-            const classRef = db.ref('classes/' + currentClass);
-            classRef.remove().then(() => {
-                alert(`✅ Klasse ${currentClass} is volledig gereset!`);
-                pdfDataURL = null;
-                renderPDF(null);
-                feedEntries.innerHTML = '<div style="color:#7a8aa0; text-align:center; padding:20px;">Nog geen feedback</div>';
-                feedCount.textContent = '0';
-                feedbackStatus.textContent = '🔄 Reset voltooid';
-                setTimeout(() => feedbackStatus.textContent = '', 3000);
-                loadPdfForClass(currentClass);
-            }).catch(err => alert('❌ Reset fout: ' + err.message));
+        function shuffleArray(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
         }
 
-        function uploadPdf() {
-            if (!isLoggedIn) {
-                alert('Log eerst in als docent');
-                return;
+        function makeShuffledIndexes(caseIndex) {
+            const n = allCases[caseIndex].blocks.length;
+            return shuffleArray(Array.from({ length: n }, (_, i) => i));
+        }
+
+        function pickRandomCaseIndex(exclude = -1) {
+            if (allCases.length <= 1) return 0;
+            let idx = Math.floor(Math.random() * allCases.length);
+            let safety = 0;
+            while (idx === exclude && safety < 50) {
+                idx = Math.floor(Math.random() * allCases.length);
+                safety++;
             }
-            const file = pdfUpload.files[0];
-            if (!file || file.type !== 'application/pdf') {
-                alert('Selecteer een PDF-bestand.');
-                return;
+            return idx;
+        }
+
+        function renderDragItems(indexes, caseIndex) {
+            const list = document.getElementById('drag-list');
+            if (!list || isDraggingLocally) return;
+
+            if (renderedCaseIndex === caseIndex) {
+                const current = getCurrentDragOrder();
+                if (Array.isArray(current) && Array.isArray(indexes) &&
+                    current.length === indexes.length &&
+                    current.every((v, i) => v === indexes[i])) {
+                    return;
+                }
             }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const base64 = e.target.result;
-                const pdfRef = db.ref('classes/' + currentClass + '/pdf');
-                pdfRef.set({ data: base64, uploadedBy: currentUser, timestamp: Date.now() })
-                .then(() => {
-                    alert('PDF succesvol geüpload voor klas ' + currentClass);
-                    pdfDataURL = base64;
-                    renderPDF(base64);
-                    pdfUpload.value = '';
-                }).catch(err => alert('Upload fout: ' + err.message));
+
+            const blocks = allCases[caseIndex].blocks;
+            list.innerHTML = '';
+            indexes.forEach((idx) => {
+                const text = blocks[idx];
+                if (typeof text !== 'string') return;
+                const div = document.createElement('div');
+                div.className = 'draggable';
+                div.dataset.idx = String(idx);
+                div.innerHTML = text;
+                div.addEventListener('pointerdown', onPointerDown);
+                list.appendChild(div);
+            });
+
+            renderedCaseIndex = caseIndex;
+            const titleEl = document.getElementById('case-title');
+            if (titleEl) titleEl.textContent = 'Casus: ' + allCases[caseIndex].title;
+            const nextBtn = document.getElementById('next-to-4');
+            if (nextBtn) nextBtn.classList.add('hidden');
+        }
+
+        function getCurrentDragOrder() {
+            return Array.from(document.querySelectorAll('#drag-list .draggable'))
+                .map(el => parseInt(el.dataset.idx, 10));
+        }
+
+        function onPointerDown(e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const el = e.currentTarget;
+            const list = document.getElementById('drag-list');
+            if (!list || !el.parentElement) return;
+
+            isDraggingLocally = true;
+            const rect = el.getBoundingClientRect();
+            const offsetX = e.clientX - rect.left;
+            const offsetY = e.clientY - rect.top;
+
+            const placeholder = document.createElement('div');
+            placeholder.className = 'drag-placeholder';
+            placeholder.style.height = rect.height + 'px';
+            placeholder.style.width = rect.width + 'px';
+            list.insertBefore(placeholder, el);
+
+            el.style.position = 'fixed';
+            el.style.left = rect.left + 'px';
+            el.style.top = rect.top + 'px';
+            el.style.width = rect.width + 'px';
+            el.style.zIndex = '9999';
+            el.style.pointerEvents = 'none';
+            el.style.margin = '0';
+            el.classList.add('dragging');
+            document.body.appendChild(el);
+
+            dragState = {
+                el, placeholder, offsetX, offsetY, list,
+                startedCaseIndex: currentCaseIndex,
+                startedOrder: getCurrentDragOrder()
             };
-            reader.readAsDataURL(file);
+
+            document.addEventListener('pointermove', onPointerMove, { passive: false });
+            document.addEventListener('pointerup', onPointerUp);
+            document.addEventListener('pointercancel', onPointerUp);
+            e.preventDefault();
         }
 
-        function login() {
-            const name = studentNameInput.value.trim();
-            if (!name) {
-                loginStatus.textContent = '❌ Voer een voornaam in';
+        function onPointerMove(e) {
+            if (!dragState) return;
+            e.preventDefault();
+            const { el, offsetX, offsetY, placeholder, list } = dragState;
+            el.style.left = (e.clientX - offsetX) + 'px';
+            el.style.top = (e.clientY - offsetY) + 'px';
+
+            const pointerY = e.clientY;
+            const items = Array.from(list.children).filter(c => c !== placeholder);
+            let target = null;
+            for (const item of items) {
+                const r = item.getBoundingClientRect();
+                if (pointerY < r.top + r.height / 2) {
+                    target = item;
+                    break;
+                }
+            }
+            if (target) {
+                list.insertBefore(placeholder, target);
+            } else {
+                list.appendChild(placeholder);
+            }
+        }
+
+        function onPointerUp() {
+            if (!dragState) return;
+            const { el, placeholder, list, startedCaseIndex } = dragState;
+            list.insertBefore(el, placeholder);
+            placeholder.remove();
+
+            el.style.position = '';
+            el.style.left = '';
+            el.style.top = '';
+            el.style.width = '';
+            el.style.zIndex = '';
+            el.style.pointerEvents = '';
+            el.style.margin = '';
+            el.classList.remove('dragging');
+
+            document.removeEventListener('pointermove', onPointerMove);
+            document.removeEventListener('pointerup', onPointerUp);
+            document.removeEventListener('pointercancel', onPointerUp);
+
+            const caseChangedDuringDrag = (startedCaseIndex !== currentCaseIndex);
+            dragState = null;
+            isDraggingLocally = false;
+
+            if (caseChangedDuringDrag) {
+                forceRerenderCurrentCase();
                 return;
             }
-            currentUser = name;
-            currentClass = classSelect.value;
-            isLoggedIn = true;
-            loginStatus.textContent = `✅ Ingelogd als ${currentUser} in ${currentClass}`;
-            currentClassBadge.textContent = currentClass;
-            loadPdfForClass(currentClass);
-            startLiveFeed(currentClass);
-            feedbackStatus.textContent = '';
+
+            const newOrder = getCurrentDragOrder();
+            const expectedLength = allCases[currentCaseIndex]?.blocks.length;
+            if (uClass && Array.isArray(newOrder) && newOrder.length === expectedLength) {
+                set(ref(db, `mutatieles/${uClass}/sleepopdracht/order`), newOrder);
+            }
         }
 
-        function init() {
-            currentClass = classSelect.value;
-            currentClassBadge.textContent = currentClass;
-            if (studentNameInput.value.trim() !== '') {
-                login();
+        function forceRerenderCurrentCase() {
+            if (currentCaseIndex < 0) return;
+            const list = document.getElementById('drag-list');
+            if (list) list.innerHTML = '';
+            renderedCaseIndex = -1;
+            get(ref(db, `mutatieles/${uClass}/sleepopdracht`)).then(snap => {
+                const data = snap.val();
+                if (data && Array.isArray(data.order) && typeof data.caseIndex === 'number') {
+                    currentCaseIndex = data.caseIndex;
+                    renderDragItems(data.order, data.caseIndex);
+                }
+            });
+        }
+
+        window.shuffleOrder = function() {
+            if (!uClass) return;
+            const newIdx = pickRandomCaseIndex(currentCaseIndex);
+            const newOrder = makeShuffledIndexes(newIdx);
+            set(ref(db, `mutatieles/${uClass}/sleepopdracht`), {
+                caseIndex: newIdx,
+                order: newOrder
+            });
+        };
+
+        window.checkOrder = function() {
+            if (currentCaseIndex < 0) return;
+            const current = getCurrentDragOrder();
+            const correct = allCases[currentCaseIndex].blocks.map((_, i) => i);
+            const isCorrect = JSON.stringify(current) === JSON.stringify(correct);
+
+            if (isCorrect) {
+                window.customModal({
+                    title: "Gefeliciteerd!",
+                    message: "Uitstekend werk! De ASTMA-volgorde is helemaal correct opgesteld."
+                });
+                document.getElementById('next-to-4').classList.remove('hidden');
             } else {
-                loginStatus.textContent = '👤 Voer naam in en klik inloggen';
+                window.customModal({
+                    title: "Nog niet juist",
+                    message: "De volgorde is nog niet helemaal correct volgens de ASTMA-structuur. Controleer de blokken en probeer het opnieuw."
+                });
+            }
+        };
+
+        // ===== KENNISCHECK (SCHERM 4) =====
+        const kennischeckQuestions = [
+            {
+                id: 'q1',
+                type: 'open',
+                vraag: "Welke informatie zou jij in de alinea 'Aanhef' plaatsen?",
+                placeholder: "Noteer welke gegevens je in de Aanhef (Aanleiding) opneemt..."
+            },
+            {
+                id: 'q2',
+                type: 'open',
+                vraag: "Stel: je komt ter plaatse bij een melding van een verdachte situatie op straat. Welke concrete gegevens over de omgeving, personen en voertuigen noteer je in de alinea 'Situatie'?",
+                placeholder: "Beschrijf welke concrete gegevens je bij Situatie vastlegt..."
+            },
+            {
+                id: 'q3',
+                type: 'open',
+                vraag: "Wat betekent 'filmisch schrijven' in de alinea 'Toedracht', en hoe verwerk je daarin zintuiglijke waarnemingen? Geef zelf een kort voorbeeld van 2 à 3 zinnen in de OVT.",
+                placeholder: "Leg uit wat filmisch schrijven is en geef een kort voorbeeld in de OVT..."
+            },
+            {
+                id: 'q4',
+                type: 'open',
+                vraag: "Leg in eigen woorden het verschil uit tussen de alinea 'Maatregelen' en de alinea 'Afhandeling', en geef bij beide één concreet praktijkvoorbeeld.",
+                placeholder: "Beschrijf het verschil en geef bij beide een praktijkvoorbeeld..."
+            },
+            {
+                id: 'q5',
+                type: 'open',
+                vraag: "Waarom mag je in een mutatie wél telegramstijl en afkortingen gebruiken, terwijl een mutatie niet als rechtstreeks wettig bewijsmiddel voor strafvervolging dient? Wat is dan wél het doel van de mutatie?",
+                placeholder: "Geef je antwoord in eigen woorden..."
+            },
+            {
+                id: 'q6',
+                type: 'mc',
+                vraag: "Welke uitspraak over het doel en de status van een politiemutatie is juist?",
+                opties: [
+                    "A) Een mutatie dient rechtstreeks als wettig bewijsmiddel voor strafvervolging.",
+                    "B) Een mutatie wordt opgenomen voor opsporing, statistieken en bijzondere opdrachten en vormt de basis voor verslaglegging.",
+                    "C) In een mutatie zijn afkortingen en onvolledige zinnen verboden.",
+                    "D) Een mutatie mag alleen worden opgemaakt bij een aanhouding."
+                ]
+            },
+            {
+                id: 'q7',
+                type: 'mc',
+                vraag: "In welke alinea van het ASTMA-model noteer je de weersomstandigheden, het zicht, de verkeersdrukte en het kenteken van een aangetroffen auto?",
+                opties: [
+                    "A) Aanleiding",
+                    "B) Situatie",
+                    "C) Toedracht",
+                    "D) Afhandeling"
+                ]
+            },
+            {
+                id: 'q8',
+                type: 'mc',
+                vraag: "Welke zin past het best bij objectief en 'filmisch' waarnemen in de Toedracht (OVT)?",
+                opties: [
+                    "A) \"De man was duidelijk agressief en zocht ruzie.\"",
+                    "B) \"Ik zag dat de man met gebalde vuisten op de voorbijganger afliep, hoorde hem hard schreeuwen en rook een sterke alcohollucht.\"",
+                    "C) \"Ik heb de man aangehouden en overgebracht naar het bureau.\"",
+                    "D) \"Betrokkene gedraagt zich altijd verward op deze locatie.\""
+                ]
+            },
+            {
+                id: 'q9',
+                type: 'mc',
+                vraag: "Welke reeks hoort bij de vragen die je in de alinea 'Toedracht' beantwoordt?",
+                opties: [
+                    "A) Wie, wat, waar, wanneer, waarom, waarmee, op welke wijze",
+                    "B) Wie, wat, waar, welk kenteken, welk weer",
+                    "C) Waarom, waarmee, welke basiseenheid, welke zorgopvolging",
+                    "D) Alleen wie, wat en waar, vanwege de telegramstijl"
+                ]
+            },
+            {
+                id: 'q10',
+                type: 'mc',
+                vraag: "Je verleent ter plaatse EHBO, neemt een ademanalyse af en draagt daarna de mutatie over aan de wijkagent t.b.v. zorgopvolging. Hoe verdeel je dit over ASTMA?",
+                opties: [
+                    "A) Alles hoort in de Situatie.",
+                    "B) EHBO en ademanalyse horen bij Afhandeling; overdragen aan de wijkagent hoort bij Toedracht.",
+                    "C) EHBO en ademanalyse horen bij Maatregelen; overdragen aan de wijkagent t.b.v. zorgopvolging hoort bij Afhandeling.",
+                    "D) Alles hoort in de Aanleiding omdat het de start van de afhandeling is."
+                ]
+            }
+        ];
+
+        let kennischeckListener = null;
+        let latestKennischeckData = {};
+
+        function makeSafeKey(name) {
+            return String(name || 'onbekend').trim().replace(/[.#$\[\]\/]/g, '_') || 'onbekend';
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            if (container.dataset.rendered === '1') return;
+            container.dataset.rendered = '1';
+            container.innerHTML = '';
+
+            kennischeckQuestions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-item';
+                const badge = q.type === 'open'
+                    ? '<span class="text-xs font-semibold bg-blue-100 text-blue-900 px-2 py-0.5 rounded ml-2">Open vraag</span>'
+                    : '<span class="text-xs font-semibold bg-yellow-100 text-yellow-900 px-2 py-0.5 rounded ml-2">Meerkeuze</span>';
+
+                div.innerHTML = `<p class="font-bold text-gray-800 mb-3"><span class="text-blue-800">Vraag ${index + 1}:</span> ${escapeHtml(q.vraag)} ${badge}</p>`;
+
+                if (q.type === 'open') {
+                    const ta = document.createElement('textarea');
+                    ta.id = `kc-input-${q.id}`;
+                    ta.placeholder = q.placeholder || 'Typ hier je antwoord...';
+                    div.appendChild(ta);
+                } else {
+                    q.opties.forEach((opt, i) => {
+                        const label = document.createElement('label');
+                        label.className = 'flex items-center gap-2 p-2.5 rounded hover:bg-gray-100 cursor-pointer text-sm my-1 border border-gray-100';
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = `quiz_${q.id}`;
+                        radio.value = i;
+                        label.appendChild(radio);
+                        const span = document.createElement('span');
+                        span.textContent = opt;
+                        label.appendChild(span);
+                        div.appendChild(label);
+                    });
+                }
+
+                container.appendChild(div);
+            });
+
+            const submitBtn = document.createElement('button');
+            submitBtn.type = 'button';
+            submitBtn.id = 'kc-submit-btn';
+            submitBtn.className = 'btn bg-green-600 hover:bg-green-700 mt-4 py-3 text-base';
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Antwoorden inleveren (delen met klas)';
+            submitBtn.onclick = submitKennischeck;
+            container.appendChild(submitBtn);
+
+            const statusMsg = document.createElement('div');
+            statusMsg.id = 'kc-submit-status';
+            statusMsg.className = 'mt-3 text-sm font-semibold text-center hidden p-2.5 rounded';
+            container.appendChild(statusMsg);
+        }
+
+        async function submitKennischeck() {
+            if (!uClass || !uName) {
+                window.customModal({ title: "Inloggen vereist", message: "Log eerst in met je naam en klas." });
+                return;
             }
 
-            loginBtn.addEventListener('click', login);
-            sendFeedbackBtn.addEventListener('click', sendFeedback);
-            uploadPdfBtn.addEventListener('click', uploadPdf);
-            hardResetBtn.addEventListener('click', hardReset);
+            const answers = {};
+            let hasAnyAnswer = false;
 
-            classSelect.addEventListener('change', function() {
-                if (isLoggedIn) login();
-                else {
-                    currentClass = classSelect.value;
-                    currentClassBadge.textContent = currentClass;
+            kennischeckQuestions.forEach((q) => {
+                if (q.type === 'open') {
+                    const val = (document.getElementById(`kc-input-${q.id}`)?.value || '').trim();
+                    answers[q.id] = val;
+                    if (val) hasAnyAnswer = true;
+                } else {
+                    const radios = document.getElementsByName(`quiz_${q.id}`);
+                    let selected = null;
+                    for (const r of radios) {
+                        if (r.checked) {
+                            selected = parseInt(r.value, 10);
+                            break;
+                        }
+                    }
+                    if (selected !== null) {
+                        answers[q.id] = selected;
+                        hasAnyAnswer = true;
+                    }
                 }
             });
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                    const active = document.activeElement;
-                    if (active && active.tagName === 'TEXTAREA' && active.closest('.kwaliteitscheck')) {
-                        e.preventDefault();
-                        sendFeedback();
+            if (!hasAnyAnswer) {
+                window.customModal({ title: "Geen invoer", message: "Vul eerst ten minste één antwoord in voordat je inlevert." });
+                return;
+            }
+
+            const btn = document.getElementById('kc-submit-btn');
+            const statusMsg = document.getElementById('kc-submit-status');
+            if (btn) btn.disabled = true;
+
+            try {
+                const safeKey = makeSafeKey(uName);
+                await set(ref(db, `mutatieles/${uClass}/kennischeck/${safeKey}`), {
+                    name: uName,
+                    answers: answers,
+                    timestamp: Date.now()
+                });
+
+                if (statusMsg) {
+                    statusMsg.textContent = '✅ Je antwoorden zijn ingeleverd en staan nu in de klassen-livefeed hieronder!';
+                    statusMsg.className = 'mt-3 text-sm font-semibold text-center p-2.5 rounded bg-green-100 text-green-800 border border-green-300';
+                }
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Ingeleverd! (Klik opnieuw om bij te werken)';
+                }
+            } catch (err) {
+                console.error('Inleveren mislukt:', err);
+                window.customModal({ title: "Fout", message: "Inleveren mislukt: " + err.message });
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function renderKennischeckFeed() {
+            const feed = document.getElementById('kennischeck-feed');
+            const countEl = document.getElementById('kennischeck-count');
+            const filterEl = document.getElementById('kc-filter-question');
+            if (!feed) return;
+
+            const prevScrollTop = feed.scrollTop;
+            const filterVal = filterEl ? filterEl.value : 'all';
+            const entries = Object.values(latestKennischeckData || {})
+                .filter(v => v && typeof v === 'object')
+                .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+            if (countEl) {
+                countEl.textContent = `(${entries.length} ${entries.length === 1 ? 'student' : 'studenten'} ingeleverd)`;
+            }
+
+            feed.innerHTML = '';
+
+            if (entries.length === 0) {
+                feed.innerHTML = '<p class="text-sm text-gray-500 italic p-3 text-center">Nog geen antwoorden ingeleverd in deze klas.</p>';
+                return;
+            }
+
+            const questionsToShow = filterVal === 'all'
+                ? kennischeckQuestions
+                : kennischeckQuestions.filter(q => q.id === filterVal);
+
+            entries.forEach((entry) => {
+                const card = document.createElement('div');
+                card.className = 'feed-card';
+
+                const timeStr = entry.timestamp
+                    ? new Date(entry.timestamp).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })
+                    : 'Live';
+
+                let html = `<div class="feed-name">
+                    <span><i class="fa-solid fa-user text-blue-800 mr-1.5"></i> ${escapeHtml(entry.name || 'Student')}</span>
+                    <span class="text-xs text-gray-400 font-normal"><i class="fa-regular fa-clock mr-1"></i> ${escapeHtml(timeStr)}</span>
+                </div>`;
+
+                const ansMap = entry.answers || {};
+                questionsToShow.forEach((q) => {
+                    const qIndex = kennischeckQuestions.findIndex(item => item.id === q.id) + 1;
+                    let answerHtml = '<span class="text-gray-400 italic">(niet ingevuld)</span>';
+
+                    if (q.type === 'open') {
+                        const rawText = (ansMap[q.id] || '').trim();
+                        if (rawText) {
+                            answerHtml = escapeHtml(rawText).replace(/\n/g, '<br />');
+                        }
+                    } else {
+                        const idx = ansMap[q.id];
+                        if (Number.isInteger(idx) && q.opties[idx] !== undefined) {
+                            answerHtml = escapeHtml(q.opties[idx]);
+                        }
+                    }
+
+                    html += `<div class="text-sm py-1.5 border-b border-gray-100 last:border-b-0">
+                        <div class="font-semibold text-blue-900 text-xs mb-0.5">Vraag ${qIndex}: escapeHtml(q.vraag)</div><divclass="text-gray-800pl-2border-l-2border-yellow-400">{answerHtml}</div>
+                    </div>`;
+                });
+
+                card.innerHTML = html;
+                feed.appendChild(card);
+            });
+
+            feed.scrollTop = prevScrollTop;
+        }
+
+        function listenKennischeckFeed() {
+            if (!uClass) return;
+
+            const filterEl = document.getElementById('kc-filter-question');
+            if (filterEl && !filterEl.dataset.bound) {
+                filterEl.dataset.bound = '1';
+                filterEl.addEventListener('change', renderKennischeckFeed);
+            }
+
+            if (kennischeckListener) kennischeckListener();
+            kennischeckListener = onValue(ref(db, `mutatieles/${uClass}/kennischeck`), (snap) => {
+                latestKennischeckData = snap.val() || {};
+                renderKennischeckFeed();
+            });
+        }
+
+        window.startSession = function() {
+            const nameInput = document.getElementById('user-name');
+            const classSelect = document.getElementById('user-class');
+            uName = nameInput.value.trim();
+            uClass = classSelect.value;
+
+            if (!uName || !uClass) {
+                window.customModal({ title: "Inloggen mislukt", message: "Vul a.u.b. je naam in en kies een NATO-klas." });
+                return;
+            }
+
+            document.getElementById('banner-user-name').textContent = uName;
+            document.getElementById('banner-user-class').textContent = uClass;
+            document.getElementById('user-info-banner').classList.remove('hidden');
+            document.getElementById('nav-bar').classList.remove('hidden');
+
+            document.getElementById('current-class-label').textContent = uClass;
+            const label2 = document.getElementById('current-class-label-2');
+            if (label2) label2.textContent = uClass;
+            const kcLabel = document.getElementById('kennischeck-class-label');
+            if (kcLabel) kcLabel.textContent = uClass;
+
+            showScreen(2);
+            initDigibord();
+            listenKennischeckFeed();
+            initPdfEngine();
+            initScreen5Feedback();
+            listenClassFeed();
+            initClassFeedInteractions();
+            initSubmitMutation();
+            initAudioFeatures();
+        };
+
+        window.showScreen = function(n) {
+            if (n !== 3 && dragListener) {
+                dragListener();
+                dragListener = null;
+                renderedCaseIndex = -1;
+            }
+
+            document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+            const activeNavBtn = document.getElementById('nav-btn-' + n);
+            if (activeNavBtn) activeNavBtn.classList.add('active');
+
+            document.querySelectorAll('.container > div:not(#nav-bar)').forEach(d => d.classList.add('hidden'));
+            const el = document.getElementById('screen-' + n);
+            if (el) el.classList.remove('hidden');
+
+            if (n === 2 || n === 5) redrawAllBoards();
+
+            if (n === 3) {
+                const sleepRef = ref(db, `mutatieles/${uClass}/sleepopdracht`);
+                if (dragListener) dragListener();
+                dragListener = onValue(sleepRef, (snap) => {
+                    const data = snap.val();
+                    let caseIndex = data?.caseIndex;
+                    let order = data?.order;
+                    const validCaseIndex = Number.isInteger(caseIndex) && caseIndex >= 0 && caseIndex < allCases.length;
+                    const expectedLen = validCaseIndex ? allCases[caseIndex].blocks.length : 0;
+                    const validOrder = Array.isArray(order) && order.length === expectedLen && order.every(x => Number.isInteger(x) && x >= 0 && x < expectedLen);
+
+                    if (!validCaseIndex || !validOrder) {
+                        const newIdx = pickRandomCaseIndex();
+                        const newOrder = makeShuffledIndexes(newIdx);
+                        set(sleepRef, { caseIndex: newIdx, order: newOrder });
+                        return;
+                    }
+                    currentCaseIndex = caseIndex;
+                    if (!isDraggingLocally) renderDragItems(order, caseIndex);
+                });
+            }
+
+            if (n === 4) renderQuiz();
+            if (n === 5) {
+                initPdfEngine();
+                initScreen5Feedback();
+                renderPdfViewer();
+            }
+        };
+
+        window.confirmResetClassData = function() {
+            const c = document.getElementById('user-class').value;
+            if (!c) {
+                window.customModal({ title: "Attentie", message: "Selecteer eerst een klas om te resetten." });
+                return;
+            }
+            window.customModal({
+                title: "Reset klas-data",
+                message: `Weet je zeker dat je ALLE data voor klas ${c} wilt wissen (inclusief PDF)? Dit kan niet ongedaan worden gemaakt.`,
+                isConfirm: true,
+                onConfirm: () => {
+                    remove(ref(db, `mutatieles/${c}`));
+                    remove(ref(pdfDb, `classes/${c.toUpperCase()}/mutatieles1_pdf`));
+                    window.customModal({ title: "Gereset", message: `Alle data (inclusief PDF) voor klas ${c} is succesvol gewist.` });
+                }
+            });
+        };
+
+        // ===== MUTATIE VERSTUREN (scherm 6 → feed) =====
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function initSubmitMutation() {
+            const btn = document.getElementById('submit-mutation-btn');
+            if (!btn || btn.dataset.bound) return;
+            btn.dataset.bound = '1';
+
+            btn.addEventListener('click', async () => {
+                if (!uClass || !uName) return;
+
+                const finalText = (document.getElementById('final-mutation')?.value || '').trim();
+                const m1 = (document.getElementById('mutation1')?.value || '').trim();
+                const m2 = (document.getElementById('mutation2')?.value || '').trim();
+                const m3 = (document.getElementById('mutation3')?.value || '').trim();
+
+                if (!finalText && !m1 && !m2 && !m3) {
+                    window.customModal({ title: "Geen invoer", message: "Vul ten minste één mutatieveld in voordat je verstuurt." });
+                    return;
+                }
+
+                btn.disabled = true;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Bezig met versturen...';
+
+                try {
+                    await update(ref(db, `mutatieles/${uClass}/live/${uName}`), {
+                        name: uName,
+                        text: finalText,
+                        mutation1: m1,
+                        mutation2: m2,
+                        mutation3: m3,
+                        timestamp: Date.now()
+                    });
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Succesvol verstuurd!';
+                    setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 2000);
+                } catch (err) {
+                    console.error('Versturen mislukt:', err);
+                    window.customModal({ title: "Fout", message: "Versturen mislukt: " + err.message });
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            });
+        }
+
+        // Livefeed Non-Disruptive Reconciliation logic
+        function listenClassFeed() {
+            if (!uClass) return;
+
+            onValue(ref(db, `mutatieles/${uClass}/live`), (snap) => {
+                const feed = document.getElementById('class-feed');
+                if (!feed) return;
+
+                const data = snap.val() || {};
+
+                // 1. Capture current active element focus & selection range
+                const activeEl = document.activeElement;
+                let activeStudentKey = null;
+                let selStart = 0, selEnd = 0;
+
+                if (activeEl && activeEl.matches('[data-reply-input]')) {
+                    activeStudentKey = activeEl.dataset.studentKey;
+                    try {
+                        selStart = activeEl.selectionStart;
+                        selEnd = activeEl.selectionEnd;
+                    } catch (e) {}
+                }
+
+                // 2. Save draft inputs from DOM
+                feed.querySelectorAll('[data-reply-input]').forEach(input => {
+                    const key = input.dataset.studentKey;
+                    if (key) draftReplyTexts[key] = input.value;
+                });
+
+                // 3. Render feed cards gracefully
+                feed.innerHTML = '';
+                const entries = Object.entries(data);
+
+                if (entries.length === 0) {
+                    feed.innerHTML = '<p class="text-sm text-gray-500 italic p-3 text-center">Nog geen mutaties ingeleverd in deze klas.</p>';
+                    return;
+                }
+
+                entries.forEach(([student, val]) => {
+                    if (!val || typeof val !== 'object') return;
+
+                    const card = document.createElement('div');
+                    card.className = 'feed-card';
+                    card.dataset.student = student;
+
+                    let html = `<div class="feed-name">
+                        <span><i class="fa-solid fa-user text-blue-800 mr-1.5"></i> ${escapeHtml(student)}</span>
+                        <span class="text-xs text-gray-400 font-normal"><i class="fa-regular fa-clock mr-1"></i> Live</span>
+                    </div>`;
+
+                    if (val.text) html += `<div class="text-sm my-1"><strong class="text-blue-900">Hoofdmutatie:</strong> ${escapeHtml(val.text)}</div>`;
+                    if (val.mutation1) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 1:</strong> ${escapeHtml(val.mutation1)}</div>`;
+                    if (val.mutation2) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 2:</strong> ${escapeHtml(val.mutation2)}</div>`;
+                    if (val.mutation3) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 3:</strong> ${escapeHtml(val.mutation3)}</div>`;
+
+                    // Reactions section
+                    html += `<div class="feed-reactions">`;
+                    if (val.reactions) {
+                        Object.values(val.reactions)
+                            .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0))
+                            .forEach(r => {
+                                html += `<div class="feed-reaction"><strong>${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}</div>`;
+                            });
+                    }
+
+                    // Draft reply text preservation
+                    const draftVal = draftReplyTexts[student] || '';
+
+                    html += `<div class="feed-reply">
+                        <input type="text" placeholder="Reageer op escapeHtml(student)..."data-reply-inputdata-student-key="{escapeHtml(student)}" value="escapeHtml(draftVal)"/><buttontype="button"data-reply-btndata-student-key="{escapeHtml(student)}">Reageer</button>
+                    </div></div>`;
+
+                    card.innerHTML = html;
+                    feed.appendChild(card);
+                });
+
+                // 4. Restore focus and cursor position
+                if (activeStudentKey) {
+                    const newInput = feed.querySelector(`[data-reply-input][data-student-key="${CSS.escape(activeStudentKey)}"]`);
+                    if (newInput) {
+                        newInput.focus();
+                        try { newInput.setSelectionRange(selStart, selEnd); } catch (e) {}
                     }
                 }
             });
         }
 
-        init();
-    })();
-</script>
+        function initClassFeedInteractions() {
+            const feed = document.getElementById('class-feed');
+            if (!feed || feed.dataset.bound) return;
+            feed.dataset.bound = '1';
+
+            feed.addEventListener('input', (e) => {
+                if (e.target.matches('[data-reply-input]')) {
+                    const studentKey = e.target.dataset.studentKey;
+                    if (studentKey) draftReplyTexts[studentKey] = e.target.value;
+                }
+            });
+
+            feed.addEventListener('click', async (e) => {
+                const btn = e.target.closest('[data-reply-btn]');
+                if (!btn) return;
+
+                const student = btn.dataset.studentKey;
+                const card = btn.closest('.feed-card');
+                const input = card?.querySelector('[data-reply-input]');
+                const text = input?.value.trim();
+
+                if (!text) return;
+                if (!uName || !uClass) {
+                    window.customModal({ title: "Inloggen vereist", message: "Log eerst in met je naam en klas." });
+                    return;
+                }
+
+                btn.disabled = true;
+                try {
+                    const newRef = push(ref(db, `mutatieles/${uClass}/live/${student}/reactions`));
+                    await set(newRef, {
+                        author: uName,
+                        text: text,
+                        timestamp: Date.now()
+                    });
+                    delete draftReplyTexts[student];
+                    if (input) input.value = '';
+                } catch (err) {
+                    console.error('Reactie mislukt:', err);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
+            feed.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.target.matches('[data-reply-input]')) {
+                    e.preventDefault();
+                    const card = e.target.closest('.feed-card');
+                    const btn = card?.querySelector('[data-reply-btn]');
+                    if (btn) btn.click();
+                }
+            });
+        }
+
+        // ===== AUDIO UPLOAD & MEDIA (M4A BROWSER + GESYNCHRONISEERDE PLAYER) =====
+        let audioInitDone = false;
+        function initAudioFeatures() {
+            if (audioInitDone) return;
+            if (!uClass) return;
+            audioInitDone = true;
+
+            const audioInput = document.getElementById('audio-file-input');
+            const browseBtn = document.getElementById('browse-audio-btn');
+            const removeBtn = document.getElementById('remove-audio-btn');
+            const selectedNameEl = document.getElementById('selected-audio-name');
+            const statusDiv = document.getElementById('audio-upload-status');
+            const activeFilenameEl = document.getElementById('active-audio-filename');
+            const masterToggle = document.getElementById('audio-master-toggle');
+            const audioPlayer = document.getElementById('uploaded-audio-player');
+            const playAllBtn = document.getElementById('play-all-audio-btn');
+            const pauseAllBtn = document.getElementById('pause-all-audio-btn');
+            const stopAllBtn = document.getElementById('stop-all-audio-btn');
+            const unlockBtn = document.getElementById('audio-unlock-btn');
+
+            if (!audioInput || !browseBtn || !statusDiv || !audioPlayer) return;
+
+            const clientId = 'client_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+            let serverTimeOffset = 0;
+            let loadedTrackId = null;
+            let currentObjectUrl = null;
+            let currentAudioData = null;
+            let isRemoteSyncing = false;
+            let pendingRemoteState = null;
+            let lastAppliedCommandId = null;
+            let syncPublishTimer = null;
+
+            onValue(ref(db, '.info/serverTimeOffset'), (snap) => {
+                serverTimeOffset = snap.val() || 0;
+            });
+
+            function showStatus(msg, color = '#0c5460') {
+                statusDiv.textContent = msg;
+                statusDiv.classList.remove('hidden');
+                statusDiv.style.color = color;
+            }
+
+            function setControlsEnabled(enabled) {
+                if (playAllBtn) playAllBtn.disabled = !enabled;
+                if (pauseAllBtn) pauseAllBtn.disabled = !enabled;
+                if (stopAllBtn) stopAllBtn.disabled = !enabled;
+                if (removeBtn) removeBtn.disabled = !enabled;
+            }
+
+            function showUnlockBtn() {
+                if (unlockBtn) unlockBtn.classList.remove('hidden');
+            }
+
+            function hideUnlockBtn() {
+                if (unlockBtn) unlockBtn.classList.add('hidden');
+            }
+
+            function formatDuration(sec) {
+                if (!Number.isFinite(sec) || sec < 0) return '0:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return `${m}:${String(s).padStart(2, '0')}`;
+            }
+
+            function revokeCurrentObjectUrl() {
+                if (currentObjectUrl) {
+                    try { URL.revokeObjectURL(currentObjectUrl); } catch (e) {}
+                    currentObjectUrl = null;
+                }
+            }
+
+            function base64ToBlobUrl(base64Input, mimeType) {
+                let cleanB64 = Array.isArray(base64Input) ? base64Input.join('') : String(base64Input || '');
+                const commaIdx = cleanB64.indexOf(',');
+                if (commaIdx !== -1) cleanB64 = cleanB64.slice(commaIdx + 1);
+                cleanB64 = cleanB64.replace(/\s+/g, '');
+                const byteChars = atob(cleanB64);
+                const len = byteChars.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = byteChars.charCodeAt(i);
+                }
+                const blob = new Blob([bytes], { type: mimeType || 'audio/mp4' });
+                return URL.createObjectURL(blob);
+            }
+
+            function resolvePlayableUrl(data) {
+                if (Array.isArray(data.chunks) && data.chunks.length > 0) {
+                    revokeCurrentObjectUrl();
+                    currentObjectUrl = base64ToBlobUrl(data.chunks, data.mimeType || 'audio/mp4');
+                    return currentObjectUrl;
+                }
+                if (typeof data.url === 'string' && data.url.startsWith('data:')) {
+                    revokeCurrentObjectUrl();
+                    currentObjectUrl = base64ToBlobUrl(data.url, data.mimeType || 'audio/mp4');
+                    return currentObjectUrl;
+                }
+                revokeCurrentObjectUrl();
+                return data.url;
+            }
+
+            function getEstimatedServerNow() {
+                return Date.now() + serverTimeOffset;
+            }
+
+            function computeTargetTime(data) {
+                const basePos = Number(data?.position) || 0;
+                if (!data?.isPlaying || !data?.updatedAt) return basePos;
+                const elapsed = Math.max(0, (getEstimatedServerNow() - data.updatedAt) / 1000);
+                if (elapsed > 7200) return basePos;
+                return basePos + elapsed;
+            }
+
+            function applyRemotePlayback(shouldPlay, targetTime) {
+                isRemoteSyncing = true;
+                try {
+                    if (Number.isFinite(targetTime) && targetTime >= 0) {
+                        const dur = audioPlayer.duration;
+                        const clamped = (Number.isFinite(dur) && dur > 0)
+                            ? Math.min(targetTime, Math.max(0, dur - 0.1))
+                            : targetTime;
+                        if (Math.abs((audioPlayer.currentTime || 0) - clamped) > 0.6) {
+                            audioPlayer.currentTime = clamped;
+                        }
+                    }
+                    if (shouldPlay) {
+                        const playPromise = audioPlayer.play();
+                        if (playPromise && typeof playPromise.then === 'function') {
+                            playPromise.then(() => {
+                                hideUnlockBtn();
+                            }).catch((err) => {
+                                if (err && err.name === 'NotAllowedError') {
+                                    console.warn('Autoplay geblokkeerd op dit apparaat:', err);
+                                    showUnlockBtn();
+                                } else {
+                                    console.error('Afspelen mislukt:', err);
+                                    showStatus('⚠️ Afspelen mislukt: ' + (err?.message || err), '#721c24');
+                                }
+                            });
+                        }
+                    } else {
+                        audioPlayer.pause();
+                        hideUnlockBtn();
+                    }
+                } finally {
+                    setTimeout(() => { isRemoteSyncing = false; }, 250);
+                }
+            }
+
+            const currentAudioRef = ref(db, `mutatieles/${uClass}/currentAudio`);
+
+            function broadcastPlaybackState(isPlaying, position) {
+                if (!uClass || !currentAudioData) return;
+                const cmdId = 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                lastAppliedCommandId = cmdId;
+                update(currentAudioRef, {
+                    isPlaying: !!isPlaying,
+                    position: Number(position) || 0,
+                    updatedAt: serverTimestamp(),
+                    sender: clientId,
+                    commandId: cmdId
+                }).catch(err => console.error('Audio-sync update mislukt:', err));
+            }
+
+            function scheduleMasterBroadcast() {
+                if (!masterToggle || !masterToggle.checked || isRemoteSyncing || !currentAudioData) return;
+                clearTimeout(syncPublishTimer);
+                syncPublishTimer = setTimeout(() => {
+                    broadcastPlaybackState(!audioPlayer.paused, audioPlayer.currentTime || 0);
+                }, 80);
+            }
+
+            function readFileAsBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const res = reader.result;
+                        if (typeof res === 'string') {
+                            const commaIdx = res.indexOf(',');
+                            resolve(commaIdx !== -1 ? res.slice(commaIdx + 1) : res);
+                        } else {
+                            reject(new Error('Ongeldig bestandsformaat'));
+                        }
+                    };
+                    reader.onerror = () => reject(reader.error || new Error('Bestand lezen mislukt'));
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function splitIntoChunks(str, chunkSize = 512000) {
+                const chunks = [];
+                for (let i = 0; i < str.length; i += chunkSize) {
+                    chunks.push(str.slice(i, i + chunkSize));
+                }
+                return chunks;
+            }
+
+            async function tryStorageUpload(path, file, mimeType) {
+                const fileRef = storageRef(storage, path);
+                const uploadPromise = (async () => {
+                    await uploadBytes(fileRef, file, { contentType: mimeType });
+                    return await getDownloadURL(fileRef);
+                })();
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error('Storage upload timeout')), 15000)
+                );
+                return await Promise.race([uploadPromise, timeoutPromise]);
+            }
+
+            audioPlayer.addEventListener('error', () => {
+                if (!loadedTrackId) return;
+                const err = audioPlayer.error;
+                let msg = 'Kan dit audiobestand niet afspelen in deze browser.';
+                if (err) {
+                    if (err.code === 1) msg = 'Laden van audio afgebroken.';
+                    else if (err.code === 2) msg = 'Netwerkfout bij laden van de audio.';
+                    else if (err.code === 3) msg = 'Fout bij decoderen van het .m4a bestand (mogelijk Apple Lossless of niet-ondersteunde codec).';
+                    else if (err.code === 4) msg = 'Audioformaat of codec wordt niet ondersteund door deze browser.';
+                }
+                showStatus('⚠️ ' + msg, '#721c24');
+            });
+
+            audioPlayer.addEventListener('loadedmetadata', () => {
+                if (currentAudioData && Number.isFinite(audioPlayer.duration)) {
+                    showStatus(`✅ 'currentAudioData.fileName||'audiobestand''gereed({formatDuration(audioPlayer.duration)}) — druk op "Speel af op alle apparaten" of Play.`, '#155724');
+                }
+                if (pendingRemoteState) {
+                    const targetTime = computeTargetTime(pendingRemoteState);
+                    const shouldPlay = !!pendingRemoteState.isPlaying;
+                    pendingRemoteState = null;
+                    applyRemotePlayback(shouldPlay, targetTime);
+                }
+            });
+
+            audioPlayer.addEventListener('play', scheduleMasterBroadcast);
+            audioPlayer.addEventListener('pause', scheduleMasterBroadcast);
+            audioPlayer.addEventListener('seeked', scheduleMasterBroadcast);
+            audioPlayer.addEventListener('ended', () => {
+                if (masterToggle && masterToggle.checked && !isRemoteSyncing && currentAudioData) {
+                    broadcastPlaybackState(false, 0);
+                }
+            });
+
+            if (playAllBtn) {
+                playAllBtn.addEventListener('click', () => {
+                    if (!currentAudioData) return;
+                    if (masterToggle) masterToggle.checked = true;
+                    isRemoteSyncing = true;
+                    try {
+                        if (audioPlayer.ended || (Number.isFinite(audioPlayer.duration) && audioPlayer.currentTime >= audioPlayer.duration - 0.5)) {
+                            audioPlayer.currentTime = 0;
+                        }
+                        const pos = audioPlayer.currentTime || 0;
+                        const playPromise = audioPlayer.play();
+                        if (playPromise && typeof playPromise.then === 'function') {
+                            playPromise.catch((err) => {
+                                console.error('Afspelen mislukt:', err);
+                                showStatus('⚠️ Afspelen mislukt: ' + (err?.message || err), '#721c24');
+                            });
+                        }
+                        broadcastPlaybackState(true, pos);
+                        hideUnlockBtn();
+                    } finally {
+                        setTimeout(() => { isRemoteSyncing = false; }, 250);
+                    }
+                });
+            }
+
+            if (pauseAllBtn) {
+                pauseAllBtn.addEventListener('click', () => {
+                    if (!currentAudioData) return;
+                    if (masterToggle) masterToggle.checked = true;
+                    isRemoteSyncing = true;
+                    try {
+                        audioPlayer.pause();
+                        broadcastPlaybackState(false, audioPlayer.currentTime || 0);
+                    } finally {
+                        setTimeout(() => { isRemoteSyncing = false; }, 250);
+                    }
+                });
+            }
+
+            if (stopAllBtn) {
+                stopAllBtn.addEventListener('click', () => {
+                    if (!currentAudioData) return;
+                    if (masterToggle) masterToggle.checked = true;
+                    isRemoteSyncing = true;
+                    try {
+                        audioPlayer.pause();
+                        audioPlayer.currentTime = 0;
+                        broadcastPlaybackState(false, 0);
+                    } finally {
+                        setTimeout(() => { isRemoteSyncing = false; }, 250);
+                    }
+                });
+            }
+
+            if (removeBtn) {
+                removeBtn.addEventListener('click', () => {
+                    if (!currentAudioData || !uClass) return;
+                    const fileName = currentAudioData.fileName || 'dit audiobestand';
+                    window.customModal({
+                        title: "Bestand verwijderen",
+                        message: `Weet je zeker dat je "${fileName}" wilt verwijderen voor de klas?`,
+                        isConfirm: true,
+                        onConfirm: async () => {
+                            removeBtn.disabled = true;
+                            const oldStoragePath = currentAudioData?.storagePath;
+                            try {
+                                isRemoteSyncing = true;
+                                audioPlayer.pause();
+                                if (oldStoragePath) {
+                                    try {
+                                        await deleteObject(storageRef(storage, oldStoragePath));
+                                    } catch (storageErr) {
+                                        console.warn('Storage bestand verwijderen overgeslagen:', storageErr);
+                                    }
+                                }
+                                await remove(currentAudioRef);
+                                audioInput.value = '';
+                            } catch (err) {
+                                console.error('Verwijderen mislukt:', err);
+                                showStatus(`Fout bij verwijderen: ${err.message}`, '#721c24');
+                            } finally {
+                                setTimeout(() => { isRemoteSyncing = false; }, 250);
+                            }
+                        }
+                    });
+                });
+            }
+
+            if (unlockBtn) {
+                unlockBtn.addEventListener('click', () => {
+                    if (!currentAudioData) return;
+                    const targetTime = computeTargetTime(currentAudioData);
+                    applyRemotePlayback(true, targetTime);
+                });
+            }
+
+            onValue(currentAudioRef, (snap) => {
+                const raw = snap.val();
+                let data = null;
+
+                if (typeof raw === 'string' && raw.trim()) {
+                    data = {
+                        url: raw,
+                        fileName: 'Geüpload audiobestand',
+                        trackId: raw,
+                        isPlaying: false,
+                        position: 0
+                    };
+                } else if (raw && typeof raw === 'object' && (raw.url || (Array.isArray(raw.chunks) && raw.chunks.length > 0))) {
+                    data = raw;
+                }
+
+                if (!data) {
+                    currentAudioData = null;
+                    loadedTrackId = null;
+                    pendingRemoteState = null;
+                    isRemoteSyncing = true;
+                    audioPlayer.pause();
+                    audioPlayer.removeAttribute('src');
+                    audioPlayer.load();
+                    revokeCurrentObjectUrl();
+                    setTimeout(() => { isRemoteSyncing = false; }, 250);
+                    if (activeFilenameEl) activeFilenameEl.textContent = 'Geen bestand geladen';
+                    if (selectedNameEl) selectedNameEl.textContent = 'Geen .m4a bestand gekozen';
+                    setControlsEnabled(false);
+                    hideUnlockBtn();
+                    showStatus('Nog geen .m4a bestand gekozen voor deze klas.', '#6c757d');
+                    return;
+                }
+
+                currentAudioData = data;
+                setControlsEnabled(true);
+                if (activeFilenameEl) activeFilenameEl.textContent = data.fileName || 'Klas-audio (.m4a)';
+                if (selectedNameEl) selectedNameEl.textContent = data.fileName || 'Klas-audio (.m4a)';
+
+                const incomingTrackId = data.trackId || data.url || '';
+                const isNewTrack = !loadedTrackId || incomingTrackId !== loadedTrackId;
+
+                if (isNewTrack) {
+                    loadedTrackId = incomingTrackId;
+                    lastAppliedCommandId = data.commandId || null;
+                    pendingRemoteState = {
+                        isPlaying: !!data.isPlaying,
+                        position: Number(data.position) || 0,
+                        updatedAt: data.updatedAt || null
+                    };
+                    try {
+                        const playableUrl = resolvePlayableUrl(data);
+                        isRemoteSyncing = true;
+                        audioPlayer.pause();
+                        audioPlayer.src = playableUrl;
+                        audioPlayer.load();
+                        setTimeout(() => { isRemoteSyncing = false; }, 250);
+                        showStatus(`Bezig met laden van '${data.fileName || 'audiobestand'}' voor klas ${uClass}...`, '#0c5460');
+                    } catch (decodeErr) {
+                        console.error('Audio decoderen mislukt:', decodeErr);
+                        showStatus(`⚠️ Fout bij laden van '${data.fileName}': ${decodeErr.message}`, '#721c24');
+                    }
+                    return;
+                }
+
+                if (data.sender === clientId) {
+                    if (data.isPlaying) {
+                        showStatus(`▶ '${data.fileName || 'audio'}' speelt af op alle apparaten.`, '#155724');
+                    } else {
+                        showStatus(`⏸ '${data.fileName || 'audio'}' gepauzeerd.`, '#0c5460');
+                    }
+                    return;
+                }
+
+                if (data.commandId && data.commandId === lastAppliedCommandId) return;
+                lastAppliedCommandId = data.commandId || null;
+
+                if (data.isPlaying) {
+                    showStatus(`▶ '${data.fileName || 'audio'}' wordt afgespeeld door klas-bediening.`, '#155724');
+                } else {
+                    showStatus(`⏸ '${data.fileName || 'audio'}' gepauzeerd.`, '#0c5460');
+                }
+
+                if (audioPlayer.readyState >= 1) {
+                    const targetTime = computeTargetTime(data);
+                    applyRemotePlayback(!!data.isPlaying, targetTime);
+                } else {
+                    pendingRemoteState = {
+                        isPlaying: !!data.isPlaying,
+                        position: Number(data.position) || 0,
+                        updatedAt: data.updatedAt || null
+                    };
+                }
+            });
+
+            browseBtn.addEventListener('click', () => {
+                audioInput.click();
+            });
+
+            audioInput.addEventListener('change', async () => {
+                const file = audioInput.files[0];
+                if (!file) return;
+                if (!uClass) {
+                    window.customModal({ title: "Attentie", message: "Log eerst in met je naam en klas." });
+                    audioInput.value = '';
+                    return;
+                }
+
+                const lowerName = file.name.toLowerCase();
+                const isAudio = lowerName.endsWith('.m4a') || lowerName.endsWith('.mp4') || lowerName.endsWith('.mp3') || lowerName.endsWith('.wav') || lowerName.endsWith('.aac') || lowerName.endsWith('.ogg') || (file.type && file.type.startsWith('audio/'));
+                if (!isAudio) {
+                    window.customModal({ title: "Ongeldig bestand", message: "Kies a.u.b. een geldig .m4a audiobestand vanaf je computer of memorystick." });
+                    audioInput.value = '';
+                    return;
+                }
+
+                if (selectedNameEl) selectedNameEl.textContent = file.name;
+                browseBtn.disabled = true;
+                showStatus(`Bezig met laden van '${file.name}' naar alle ingelogde apparaten...`, '#0c5460');
+
+                const oldStoragePath = currentAudioData?.storagePath || null;
+
+                try {
+                    const mimeType = lowerName.endsWith('.m4a')
+                        ? 'audio/mp4'
+                        : (file.type || 'audio/mp4');
+
+                    let url = null;
+                    let chunks = null;
+                    let newStoragePath = null;
+
+                    try {
+                        const path = `classes/uClass/audio/{Date.now()}_${file.name}`;
+                        url = await tryStorageUpload(path, file, mimeType);
+                        newStoragePath = path;
+                    } catch (storageErr) {
+                        console.warn('Firebase Storage upload mislukt, probeer RTDB chunks fallback:', storageErr);
+                        if (file.size <= 10 * 1024 * 1024) {
+                            const b64 = await readFileAsBase64(file);
+                            chunks = splitIntoChunks(b64, 512000);
+                        } else {
+                            throw new Error('Storage upload mislukt en bestand is groter dan 10 MB.');
+                        }
+                    }
+
+                    if (masterToggle) masterToggle.checked = true;
+                    const trackId = 'track_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                    const cmdId = 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+                    const payload = {
+                        fileName: file.name,
+                        mimeType: mimeType,
+                        uploadedBy: uName || 'onbekend',
+                        trackId: trackId,
+                        isPlaying: false,
+                        position: 0,
+                        updatedAt: serverTimestamp(),
+                        sender: clientId,
+                        commandId: cmdId
+                    };
+
+                    if (url) {
+                        payload.url = url;
+                        payload.storagePath = newStoragePath;
+                    } else {
+                        payload.chunks = chunks;
+                    }
+
+                    await set(currentAudioRef, payload);
+
+                    if (oldStoragePath && oldStoragePath !== newStoragePath) {
+                        deleteObject(storageRef(storage, oldStoragePath)).catch(() => {});
+                    }
+
+                    showStatus(`✅ '${file.name}' geladen! Druk op "Speel af op alle apparaten" (of Play).`, '#155724');
+                } catch (err) {
+                    console.error('M4A laden mislukt:', err);
+                    showStatus(`Fout bij laden van '${file.name}': ${err.message}`, '#721c24');
+                } finally {
+                    browseBtn.disabled = false;
+                    audioInput.value = '';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
+
