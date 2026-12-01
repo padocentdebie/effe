@@ -400,7 +400,7 @@
             align-items: center;
             border: 1px solid #ddd;
             border-radius: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
         .board-toolbar input {
@@ -426,6 +426,50 @@
         #addBtn:hover, #addBtn-5:hover { background: #002360; }
         #clearBtn, #clearBtn-5 { background: #d32f2f; }
         #clearBtn:hover, #clearBtn-5:hover { background: #b71c1c; }
+        .board-livefeed-panel {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--police-gold);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+        }
+        .board-livefeed-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            margin-top: 8px;
+        }
+        .board-text-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--police-blue);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .board-text-chip strong {
+            color: var(--police-blue);
+        }
+        .board-text-chip button {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 0 2px;
+            line-height: 1;
+        }
+        .board-text-chip button:hover {
+            color: #991b1b;
+        }
         /* Navigation Steps Bar */
         .step-nav {
             display: flex;
@@ -536,6 +580,16 @@
                 <input type="text" id="wordInput" placeholder="Woord invoeren..." />
                 <button type="button" id="addBtn" class="btn">Toevoegen</button>
                 <button type="button" id="clearBtn" class="btn">Wis Bord</button>
+            </div>
+
+            <div class="board-livefeed-panel">
+                <div class="flex justify-between items-center">
+                    <h4 class="text-sm font-bold text-[#003082] m-0">
+                        <i class="fa-solid fa-tower-broadcast text-red-600 mr-1.5"></i>Live Ingevoerde Teksten (Klas: <span id="board-feed-class-2" class="text-yellow-600"></span>)
+                    </h4>
+                    <span id="board-feed-count-2" class="text-xs text-gray-500 font-semibold">0 teksten</span>
+                </div>
+                <div id="board-livefeed-2" class="board-livefeed-list"></div>
             </div>
 
             <h1 class="text-2xl font-bold mt-8 border-t pt-6">Lesdoelen &amp; Werkwijze</h1>
@@ -692,7 +746,7 @@
             </div>
         </div>
 
-        <!-- SCREEN 5: PDF (BROWSE & WEERGAVE ENGINE) + FEEDBACK + DIGIBORD -->
+        <!-- SCREEN 5: PDF (BROWSE & WEERGAVE ENGINE) + FEEDBACK + LIVEFEED MUTATIES + DIGIBORD -->
         <div id="screen-5" class="hidden">
             <h1 class="text-2xl font-bold mb-4">Mutatie PDF, Feedback &amp; Digibord</h1>
 
@@ -737,6 +791,14 @@
             </div>
             <div id="feedback-feed" class="feedback-feed"></div>
 
+            <div class="live-feed mb-8">
+                <div class="flex justify-between items-center mb-3 border-b pb-2">
+                    <h3 class="text-lg font-bold"><i class="fa-solid fa-tower-broadcast text-red-600 animate-pulse mr-2"></i>Live Feed Mutaties Klas: <span id="current-class-label-5" class="text-yellow-600"></span></h3>
+                </div>
+                <p class="text-xs text-gray-500 mb-2">Hier verschijnen alle ingeleverde mutaties van je klasgenoten realtime per klas. Je kunt onder elke mutatie reageren.</p>
+                <div id="class-feed-5" class="feed-container"></div>
+            </div>
+
             <h3 class="text-lg font-bold mt-8 mb-2"><i class="fa-solid fa-chalkboard mr-2"></i>Digibord (multi‑user)</h3>
             <div id="board-container-5">
                 <canvas id="whiteboard-5" width="1200" height="800"></canvas>
@@ -748,6 +810,16 @@
                 <input type="text" id="wordInput-5" placeholder="Woord invoeren..." />
                 <button type="button" id="addBtn-5" class="btn">Toevoegen</button>
                 <button type="button" id="clearBtn-5" class="btn">Wis Bord</button>
+            </div>
+
+            <div class="board-livefeed-panel">
+                <div class="flex justify-between items-center">
+                    <h4 class="text-sm font-bold text-[#003082] m-0">
+                        <i class="fa-solid fa-tower-broadcast text-red-600 mr-1.5"></i>Live Ingevoerde Teksten (Klas: <span id="board-feed-class-5" class="text-yellow-600"></span>)
+                    </h4>
+                    <span id="board-feed-count-5" class="text-xs text-gray-500 font-semibold">0 teksten</span>
+                </div>
+                <div id="board-livefeed-5" class="board-livefeed-list"></div>
             </div>
 
             <div class="mt-6 flex justify-end">
@@ -954,7 +1026,7 @@
             btnCancel.onclick = handleCancel;
         };
 
-        // ===== DIGIBORD PRO - TOUCH & MULTI-USER (SCHERM 2 & SCHERM 5) =====
+        // ===== DIGIBORD PRO - TOUCH & MULTI-USER + LIVEFEED (SCHERM 2 & SCHERM 5) =====
         let digibordInitDone = false;
         let boardDataListener = null;
         let boardConnListener = null;
@@ -963,23 +1035,38 @@
         const boardRenderers = [];
         const boardStatusUpdaters = [];
 
+        function isTextBoardObj(obj) {
+            return Boolean(obj && (obj.type === 'text' || (typeof obj.text === 'string' && !obj.points)));
+        }
+
+        function getTextCoords(obj, idx = 0) {
+            const col = idx % 3;
+            const row = Math.floor(idx / 3) % 6;
+            const x = Number.isFinite(Number(obj?.x)) ? Number(obj.x) : (80 + col * 360);
+            const y = Number.isFinite(Number(obj?.y)) ? Number(obj.y) : (90 + row * 95);
+            return { x, y };
+        }
+
         function renderSingleBoard(canvas, draggedId) {
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let textIdx = 0;
             boardEntries.forEach(([key, obj]) => {
                 if (!obj) return;
                 const isSel = key === draggedId;
-                if (obj.type === 'text') {
+                if (isTextBoardObj(obj)) {
+                    const { x, y } = getTextCoords(obj, textIdx++);
+                    const label = String(obj.text || '');
                     ctx.font = "bold 24px Arial";
-                    ctx.fillStyle = isSel ? "#003082" : "#333";
-                    ctx.fillText(obj.text, obj.x, obj.y);
+                    ctx.fillStyle = isSel ? "#003082" : "#1e293b";
+                    ctx.fillText(label, x, y);
                     if (isSel) {
                         ctx.strokeStyle = "#003082";
                         ctx.lineWidth = 1.5;
-                        ctx.strokeRect(obj.x - 5, obj.y - 30, ctx.measureText(obj.text).width + 10, 40);
+                        ctx.strokeRect(x - 5, y - 30, ctx.measureText(label).width + 10, 40);
                     }
-                } else if (obj.type === 'path' && obj.points && obj.points.length > 0) {
+                } else if (obj.type === 'path' && Array.isArray(obj.points) && obj.points.length > 0) {
                     ctx.strokeStyle = "#4b5563";
                     ctx.lineWidth = 3;
                     ctx.lineCap = "round";
@@ -988,6 +1075,57 @@
                     obj.points.forEach(p => ctx.lineTo(p.x, p.y));
                     ctx.stroke();
                 }
+            });
+        }
+
+        function renderBoardLivefeeds() {
+            const textEntries = boardEntries.filter(([, obj]) => isTextBoardObj(obj));
+            const feeds = [
+                { listId: 'board-livefeed-2', countId: 'board-feed-count-2', classId: 'board-feed-class-2' },
+                { listId: 'board-livefeed-5', countId: 'board-feed-count-5', classId: 'board-feed-class-5' }
+            ];
+
+            feeds.forEach(({ listId, countId, classId }) => {
+                const listEl = document.getElementById(listId);
+                const countEl = document.getElementById(countId);
+                const classEl = document.getElementById(classId);
+
+                if (classEl) classEl.textContent = uClass || '';
+                if (countEl) countEl.textContent = `${textEntries.length} ${textEntries.length === 1 ? 'tekst' : 'teksten'}`;
+                if (!listEl) return;
+
+                listEl.innerHTML = '';
+                if (textEntries.length === 0) {
+                    listEl.innerHTML = '<span class="text-xs text-gray-500 italic">Nog geen teksten op het digibord geplaatst voor deze klas.</span>';
+                    return;
+                }
+
+                textEntries.forEach(([key, obj]) => {
+                    const chip = document.createElement('div');
+                    chip.className = 'board-text-chip';
+
+                    const content = document.createElement('span');
+                    if (obj.author) {
+                        content.innerHTML = `<strong>${escapeHtml(obj.author)}:</strong> ${escapeHtml(obj.text)}`;
+                    } else {
+                        content.textContent = String(obj.text || '');
+                    }
+                    chip.appendChild(content);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'Verwijder tekst van digibord';
+                    delBtn.textContent = '×';
+                    delBtn.onclick = () => {
+                        if (!uClass) return;
+                        remove(ref(db, `mutatieles/${uClass}/board/${key}`)).catch(err => {
+                            console.error('Verwijderen van digibord-tekst mislukt:', err);
+                        });
+                    };
+                    chip.appendChild(delBtn);
+
+                    listEl.appendChild(chip);
+                });
             });
         }
 
@@ -1012,9 +1150,12 @@
 
             boardRenderers.push(() => renderSingleBoard(canvas, draggedId));
 
-            const updateStatusUI = (isOnline) => {
+            const updateStatusUI = (isOnline, errorMsg = null) => {
                 if (!statusLabel) return;
-                if (isOnline) {
+                if (errorMsg) {
+                    statusLabel.innerText = `Fout: ${errorMsg}`;
+                    statusLabel.classList.remove('online');
+                } else if (isOnline) {
                     statusLabel.innerText = "● LIVE";
                     statusLabel.classList.add('online');
                 } else {
@@ -1042,25 +1183,27 @@
                 draggedId = null;
                 isDragging = false;
 
-                const entries = boardEntries.slice().reverse();
-                for (const [id, obj] of entries) {
-                    if (obj && obj.type === 'text') {
-                        ctx.font = "bold 24px Arial";
-                        const w = ctx.measureText(obj.text).width;
-                        if (x > obj.x - 10 && x < obj.x + w + 10 && y > obj.y - 35 && y < obj.y + 15) {
-                            draggedId = id;
-                            isDragging = true;
-                            offsetX = x - obj.x;
-                            offsetY = y - obj.y;
-                            renderSingleBoard(canvas, draggedId);
-                            return;
-                        }
+                const textEntries = boardEntries.filter(([, obj]) => isTextBoardObj(obj));
+                for (let i = textEntries.length - 1; i >= 0; i--) {
+                    const [id, obj] = textEntries[i];
+                    const coords = getTextCoords(obj, i);
+                    ctx.font = "bold 24px Arial";
+                    const w = ctx.measureText(String(obj.text || '')).width;
+                    if (x > coords.x - 10 && x < coords.x + w + 10 && y > coords.y - 35 && y < coords.y + 15) {
+                        draggedId = id;
+                        isDragging = true;
+                        offsetX = x - coords.x;
+                        offsetY = y - coords.y;
+                        renderSingleBoard(canvas, draggedId);
+                        return;
                     }
                 }
                 isDrawing = true;
                 const newPathRef = push(ref(db, `mutatieles/${uClass}/board`));
                 currentPathId = newPathRef.key;
-                set(newPathRef, { type: 'path', points: [{ x, y }] });
+                set(newPathRef, { type: 'path', points: [{ x, y }] }).catch(err => {
+                    console.error('Tekenen opslaan mislukt:', err);
+                });
             };
 
             const moveAction = (e) => {
@@ -1069,7 +1212,7 @@
                 const { x, y, rawX, rawY } = getPos(e);
 
                 if (isDragging && draggedId) {
-                    update(ref(db, `mutatieles/${uClass}/board/${draggedId}`), { x: x - offsetX, y: y - offsetY });
+                    update(ref(db, `mutatieles/${uClass}/board/${draggedId}`), { x: x - offsetX, y: y - offsetY }).catch(() => {});
                     const tRect = trashZone.getBoundingClientRect();
                     trashZone.classList.toggle('active', rawX > tRect.left && rawX < tRect.right && rawY > tRect.top && rawY < tRect.bottom);
                 } else if (isDrawing && currentPathId) {
@@ -1079,7 +1222,7 @@
                         if (Math.hypot(x - lastP.x, y - lastP.y) > 5) {
                             update(ref(db, `mutatieles/${uClass}/board/${currentPathId}`), {
                                 points: [...path.points, { x, y }]
-                            });
+                            }).catch(() => {});
                         }
                     }
                 }
@@ -1087,7 +1230,7 @@
 
             const stopAction = () => {
                 if (isDragging && draggedId && trashZone.classList.contains('active') && uClass) {
-                    remove(ref(db, `mutatieles/${uClass}/board/${draggedId}`));
+                    remove(ref(db, `mutatieles/${uClass}/board/${draggedId}`)).catch(() => {});
                 }
                 const wasDragging = isDragging;
                 isDrawing = isDragging = false;
@@ -1116,7 +1259,22 @@
                 const addWord = () => {
                     const val = wordInput.value.trim();
                     if (val && uClass) {
-                        push(ref(db, `mutatieles/${uClass}/board`), { type: 'text', text: val, x: 150, y: 150 });
+                        const textCount = boardEntries.filter(([, obj]) => isTextBoardObj(obj)).length;
+                        const col = textCount % 3;
+                        const row = Math.floor(textCount / 3) % 6;
+                        const startX = 80 + col * 360;
+                        const startY = 90 + row * 95;
+                        push(ref(db, `mutatieles/${uClass}/board`), {
+                            type: 'text',
+                            text: val,
+                            author: uName || 'Onbekend',
+                            timestamp: Date.now(),
+                            x: startX,
+                            y: startY
+                        }).catch(err => {
+                            console.error('Tekst toevoegen aan digibord mislukt:', err);
+                            window.customModal({ title: "Fout", message: "Kon tekst niet opslaan op het digibord: " + err.message });
+                        });
                         wordInput.value = '';
                     }
                 };
@@ -1137,7 +1295,9 @@
                         message: "Hele bord wissen?",
                         isConfirm: true,
                         onConfirm: () => {
-                            remove(ref(db, `mutatieles/${uClass}/board`));
+                            remove(ref(db, `mutatieles/${uClass}/board`)).catch(err => {
+                                console.error('Bord wissen mislukt:', err);
+                            });
                         }
                     });
                 };
@@ -1180,14 +1340,23 @@
             }
 
             if (boardDataListener) boardDataListener();
-            boardDataListener = onValue(ref(db, `mutatieles/${uClass}/board`), (snap) => {
-                boardObjects = snap.val() || {};
-                boardEntries = [];
-                snap.forEach((child) => {
-                    boardEntries.push([child.key, child.val()]);
-                });
-                redrawAllBoards();
-            });
+            boardDataListener = onValue(
+                ref(db, `mutatieles/${uClass}/board`),
+                (snap) => {
+                    boardObjects = snap.val() || {};
+                    boardEntries = [];
+                    snap.forEach((child) => {
+                        boardEntries.push([child.key, child.val()]);
+                    });
+                    redrawAllBoards();
+                    renderBoardLivefeeds();
+                },
+                (err) => {
+                    console.error('Digibord sync fout:', err);
+                    boardStatusUpdaters.forEach(fn => fn(false, err.message || 'Geen toegang'));
+                }
+            );
+            renderBoardLivefeeds();
         }
 
         // ===== SLEEPOPDRACHT – 5 CASUSSEN (zonder alineanamen Aanleiding/Situatie/Toedracht/Maatregelen/Afhandeling) =====
@@ -2007,6 +2176,8 @@
             document.getElementById('nav-bar').classList.remove('hidden');
 
             document.getElementById('current-class-label').textContent = uClass;
+            const label5 = document.getElementById('current-class-label-5');
+            if (label5) label5.textContent = uClass;
             const label2 = document.getElementById('current-class-label-2');
             if (label2) label2.textContent = uClass;
             const kcLabel = document.getElementById('kennischeck-class-label');
@@ -2038,7 +2209,10 @@
             const el = document.getElementById('screen-' + n);
             if (el) el.classList.remove('hidden');
 
-            if (n === 2 || n === 5) redrawAllBoards();
+            if (n === 2 || n === 5) {
+                redrawAllBoards();
+                renderBoardLivefeeds();
+            }
 
             if (n === 3) {
                 const sleepRef = ref(db, `mutatieles/${uClass}/sleepopdracht`);
@@ -2088,7 +2262,7 @@
             });
         };
 
-        // ===== MUTATIE VERSTUREN (scherm 6 → feed) =====
+        // ===== MUTATIE VERSTUREN (scherm 6 → livefeeds scherm 5 & 6) =====
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -2140,103 +2314,99 @@
             });
         }
 
-        // Livefeed Non-Disruptive Reconciliation logic
+        // Livefeed Non-Disruptive Reconciliation logic (Scherm 5 & Scherm 6)
+        function renderLiveFeedInto(feed, data, prefix) {
+            if (!feed) return;
+
+            const activeEl = document.activeElement;
+            let activeStudentKey = null;
+            let selStart = 0, selEnd = 0;
+
+            if (activeEl && feed.contains(activeEl) && activeEl.matches('[data-reply-input]')) {
+                activeStudentKey = activeEl.dataset.studentKey;
+                try {
+                    selStart = activeEl.selectionStart;
+                    selEnd = activeEl.selectionEnd;
+                } catch (e) {}
+            }
+
+            feed.querySelectorAll('[data-reply-input]').forEach(input => {
+                const key = input.dataset.studentKey;
+                if (key) draftReplyTexts[`${prefix}:${key}`] = input.value;
+            });
+
+            feed.innerHTML = '';
+            const entries = Object.entries(data);
+
+            if (entries.length === 0) {
+                feed.innerHTML = '<p class="text-sm text-gray-500 italic p-3 text-center">Nog geen mutaties ingeleverd in deze klas.</p>';
+                return;
+            }
+
+            entries.forEach(([student, val]) => {
+                if (!val || typeof val !== 'object') return;
+
+                const card = document.createElement('div');
+                card.className = 'feed-card';
+                card.dataset.student = student;
+
+                let html = `<div class="feed-name">
+                    <span><i class="fa-solid fa-user text-blue-800 mr-1.5"></i> ${escapeHtml(student)}</span>
+                    <span class="text-xs text-gray-400 font-normal"><i class="fa-regular fa-clock mr-1"></i> Live</span>
+                </div>`;
+
+                if (val.text) html += `<div class="text-sm my-1"><strong class="text-blue-900">Hoofdmutatie:</strong> ${escapeHtml(val.text)}</div>`;
+                if (val.mutation1) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 1:</strong> ${escapeHtml(val.mutation1)}</div>`;
+                if (val.mutation2) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 2:</strong> ${escapeHtml(val.mutation2)}</div>`;
+                if (val.mutation3) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 3:</strong> ${escapeHtml(val.mutation3)}</div>`;
+
+                html += `<div class="feed-reactions">`;
+                if (val.reactions) {
+                    Object.values(val.reactions)
+                        .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0))
+                        .forEach(r => {
+                            html += `<div class="feed-reaction"><strong>${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}</div>`;
+                        });
+                }
+
+                const draftVal = draftReplyTexts[`${prefix}:${student}`] || '';
+
+                html += `<div class="feed-reply">
+                    <input type="text" placeholder="Reageer op ${escapeHtml(student)}..." data-reply-input data-student-key="${escapeHtml(student)}" value="${escapeHtml(draftVal)}" />
+                    <button type="button" data-reply-btn data-student-key="${escapeHtml(student)}">Reageer</button>
+                </div></div>`;
+
+                card.innerHTML = html;
+                feed.appendChild(card);
+            });
+
+            if (activeStudentKey) {
+                const newInput = feed.querySelector(`[data-reply-input][data-student-key="${CSS.escape(activeStudentKey)}"]`);
+                if (newInput) {
+                    newInput.focus();
+                    try { newInput.setSelectionRange(selStart, selEnd); } catch (e) {}
+                }
+            }
+        }
+
         function listenClassFeed() {
             if (!uClass) return;
 
             onValue(ref(db, `mutatieles/${uClass}/live`), (snap) => {
-                const feed = document.getElementById('class-feed');
-                if (!feed) return;
-
                 const data = snap.val() || {};
-
-                // 1. Capture current active element focus & selection range
-                const activeEl = document.activeElement;
-                let activeStudentKey = null;
-                let selStart = 0, selEnd = 0;
-
-                if (activeEl && activeEl.matches('[data-reply-input]')) {
-                    activeStudentKey = activeEl.dataset.studentKey;
-                    try {
-                        selStart = activeEl.selectionStart;
-                        selEnd = activeEl.selectionEnd;
-                    } catch (e) {}
-                }
-
-                // 2. Save draft inputs from DOM
-                feed.querySelectorAll('[data-reply-input]').forEach(input => {
-                    const key = input.dataset.studentKey;
-                    if (key) draftReplyTexts[key] = input.value;
-                });
-
-                // 3. Render feed cards gracefully
-                feed.innerHTML = '';
-                const entries = Object.entries(data);
-
-                if (entries.length === 0) {
-                    feed.innerHTML = '<p class="text-sm text-gray-500 italic p-3 text-center">Nog geen mutaties ingeleverd in deze klas.</p>';
-                    return;
-                }
-
-                entries.forEach(([student, val]) => {
-                    if (!val || typeof val !== 'object') return;
-
-                    const card = document.createElement('div');
-                    card.className = 'feed-card';
-                    card.dataset.student = student;
-
-                    let html = `<div class="feed-name">
-                        <span><i class="fa-solid fa-user text-blue-800 mr-1.5"></i> ${escapeHtml(student)}</span>
-                        <span class="text-xs text-gray-400 font-normal"><i class="fa-regular fa-clock mr-1"></i> Live</span>
-                    </div>`;
-
-                    if (val.text) html += `<div class="text-sm my-1"><strong class="text-blue-900">Hoofdmutatie:</strong> ${escapeHtml(val.text)}</div>`;
-                    if (val.mutation1) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 1:</strong> ${escapeHtml(val.mutation1)}</div>`;
-                    if (val.mutation2) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 2:</strong> ${escapeHtml(val.mutation2)}</div>`;
-                    if (val.mutation3) html += `<div class="text-xs text-gray-700 my-0.5"><strong class="text-gray-900">Mutatie 3:</strong> ${escapeHtml(val.mutation3)}</div>`;
-
-                    // Reactions section
-                    html += `<div class="feed-reactions">`;
-                    if (val.reactions) {
-                        Object.values(val.reactions)
-                            .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0))
-                            .forEach(r => {
-                                html += `<div class="feed-reaction"><strong>${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)}</div>`;
-                            });
-                    }
-
-                    // Draft reply text preservation
-                    const draftVal = draftReplyTexts[student] || '';
-
-                    html += `<div class="feed-reply">
-                        <input type="text" placeholder="Reageer op ${escapeHtml(student)}..." data-reply-input data-student-key="${escapeHtml(student)}" value="${escapeHtml(draftVal)}" />
-                        <button type="button" data-reply-btn data-student-key="${escapeHtml(student)}">Reageer</button>
-                    </div></div>`;
-
-                    card.innerHTML = html;
-                    feed.appendChild(card);
-                });
-
-                // 4. Restore focus and cursor position
-                if (activeStudentKey) {
-                    const newInput = feed.querySelector(`[data-reply-input][data-student-key="${CSS.escape(activeStudentKey)}"]`);
-                    if (newInput) {
-                        newInput.focus();
-                        try { newInput.setSelectionRange(selStart, selEnd); } catch (e) {}
-                    }
-                }
+                renderLiveFeedInto(document.getElementById('class-feed'), data, '6');
+                renderLiveFeedInto(document.getElementById('class-feed-5'), data, '5');
             });
         }
 
-        function initClassFeedInteractions() {
-            const feed = document.getElementById('class-feed');
+        function bindFeedInteractions(feed, prefix) {
             if (!feed || feed.dataset.bound) return;
             feed.dataset.bound = '1';
 
             feed.addEventListener('input', (e) => {
                 if (e.target.matches('[data-reply-input]')) {
                     const studentKey = e.target.dataset.studentKey;
-                    if (studentKey) draftReplyTexts[studentKey] = e.target.value;
+                    if (studentKey) draftReplyTexts[`${prefix}:${studentKey}`] = e.target.value;
                 }
             });
 
@@ -2263,7 +2433,7 @@
                         text: text,
                         timestamp: Date.now()
                     });
-                    delete draftReplyTexts[student];
+                    delete draftReplyTexts[`${prefix}:${student}`];
                     if (input) input.value = '';
                 } catch (err) {
                     console.error('Reactie mislukt:', err);
@@ -2280,6 +2450,11 @@
                     if (btn) btn.click();
                 }
             });
+        }
+
+        function initClassFeedInteractions() {
+            bindFeedInteractions(document.getElementById('class-feed'), '6');
+            bindFeedInteractions(document.getElementById('class-feed-5'), '5');
         }
 
         // ===== AUDIO UPLOAD & MEDIA (M4A BROWSER + GESYNCHRONISEERDE PLAYER) =====
